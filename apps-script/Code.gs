@@ -13,6 +13,7 @@
  *                                      checked on the server for EVERY call; nothing is returned without it. Read only.
  *   POST action "decide"             → Step 8B: records Approve / Reject of a PENDING suggestion (apps-script/Decide.gs); approver token checked
  *                                      on the server. Writes only the suggestion's Status / Decided At and one ActivityLog row; official records untouched.
+ *   POST action "setReadiness"       → Stage 2: marks a group READY or UNREADY; approver token checked on the server (apps-script/Readiness.gs). Readiness is never calculated.
  *   everything else                  → { ok:false, error:{ code:"UNKNOWN_ACTION" } }
  *   Sheet menu "Research Tracker"    → Set up / verify database, Run integrity check
  *
@@ -100,7 +101,7 @@ const SCHEMA = [
 // Fixed vocabularies and ID shapes (used by the integrity check now and by later steps).
 const GROUP_ID_PATTERN = /^RG-\d{4,}$/;     // RG-0001
 const MEMBER_ID_PATTERN = /^M-\d{5,}$/;     // M-00001
-const SUGGESTION_TYPES = ["MEMBER_ADD", "MEMBER_REMOVE", "MEMBER_CORRECT", "MEMBER_NAME", "MEMBER_REG", "TOPIC", "SUPERVISOR", "COMMENT"];   // MEMBER_CORRECT added in Step 6B (the form has one "correct member details" type)
+const SUGGESTION_TYPES = ["MEMBER_ADD", "MEMBER_REMOVE", "MEMBER_CORRECT", "MEMBER_NAME", "MEMBER_REG", "TOPIC", "SUPERVISOR", "COMMENT", "LEADER_CONTACT"];   // LEADER_CONTACT added in Stage 4; MEMBER_CORRECT added in Step 6B (the form has one "correct member details" type)
 const SUGGESTION_STATUSES = ["PENDING", "APPROVED", "REJECTED"];
 
 // Config tab keys. NEVER add a password, token or secret here.
@@ -190,6 +191,9 @@ function doPost(e) {
     }
     if (action === "apply") {
       return output_(approverApply_(body));        // Step 8E1: apply an APPROVED research topic change for a logged-in approver (apps-script/Apply.gs)
+    }
+    if (action === "setreadiness") {
+      return output_(approverSetReadiness_(body)); // Stage 2: mark a group READY / UNREADY, approver token required (apps-script/Readiness.gs)
     }
     throw new ApiError("UNKNOWN_ACTION", "Unknown action.");
   } catch (err) {

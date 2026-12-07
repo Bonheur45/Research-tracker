@@ -23,6 +23,9 @@
  *       BUSY               could not get the script lock in time; nothing was written, safe to try again
  *       DATABASE_UNAVAILABLE / SERVER_ERROR
  *
+ * STAGE 5C: Approve (action "decide", Decide.gs) now applies the change itself through applyWrite_ below, in the same locked request.
+ * Action "apply" remains ONLY to finish suggestions that were approved by the earlier two-step version and never applied.
+ *
  * WHAT IT DOES (only for a suggestion of Type TOPIC, SUPERVISOR or COMMENT whose Status is APPROVED and that has not been applied yet):
  *   1. ResearchGroups   the ONE row of the suggestion's Group ID, then "Updated At" = now, then "Version" + 1 (last):
  *        TOPIC       "Topic" = the proposed topic.
@@ -61,6 +64,11 @@
  * If the marker row cannot be written, the group row is put back exactly as it was (every cell it wrote) and the request fails
  * (SERVER_ERROR), so "topic changed but not marked applied" cannot be left behind by a failure the script can see.
  *
+ * STAGE 4: a suggestion whose New Value has "details" (structured form) is applied from those values, checked again with the same rules as when it
+ * was saved; nothing is read out of free text. Details that fail the check are refused (BAD_DATA), never guessed from the summary. Suggestions
+ * without "details" (made before Stage 4) are read as described above. New type LEADER_CONTACT writes "Leader Phone" and/or "Leader Email" only
+ * (a blank box keeps the recorded value); "Original Leader Text" and every other column stay as they were.
+ *
  * WHAT IT NEVER WRITES: the Suggestions tab (Status, Decided At and Decision Note of every suggestion stay as they are), Members (except "Name" / "Reg No" of the one
  * member of an approved MEMBER_CORRECT suggestion, \"Active\" of the one member of an approved MEMBER_REMOVE suggestion, and the ONE new row of an approved MEMBER_ADD suggestion), Config,
  * Form Responses 1, any other group, any other column of the group. It never changes a Group ID.
@@ -80,7 +88,7 @@
 
 const APPLY_LOG_ACTION = "SUGGESTION_APPLIED";
 const APPLY_TOPIC_MAX = 1000;            // same limit as the suggestion form / Suggest.gs (topic, comment and supervisor text)
-const APPLY_TYPES = ["TOPIC", "SUPERVISOR", "COMMENT", "MEMBER_CORRECT", "MEMBER_ADD", "MEMBER_REMOVE"];
+const APPLY_TYPES = ["TOPIC", "SUPERVISOR", "COMMENT", "MEMBER_CORRECT", "MEMBER_ADD", "MEMBER_REMOVE", "LEADER_CONTACT"];
 const APPLY_NAME_MAX = 200;
 
 function approverApply_(body) {
@@ -97,15 +105,9 @@ function approverApply_(body) {
     approverRequireToken_(body.token);                                  // 1. again, now that the lock is held
 
     const ss = getSpreadsheet_();
-    const sEntry = schemaFor_(CONFIG.SUGGESTIONS_SHEET_NAME), gEntry = schemaFor_(CONFIG.GROUPS_SHEET_NAME), lEntry = schemaFor_(CONFIG.LOG_SHEET_NAME);
-    const sSheet = ss.getSheetByName(sEntry.name), gSheet = ss.getSheetByName(gEntry.name), lSheet = ss.getSheetByName(lEntry.name);
-    [[sSheet, sEntry], [gSheet, gEntry], [lSheet, lEntry]].forEach(function (p) {
-      if (!p[0] || inspectHeaders_(p[0], headersOf_(p[1])).state !== "match") {
-        console.error("apply: tab '" + p[1].name + "' is missing or has unexpected headers (run Set up / verify database).");
-        throw new ApiError("DATABASE_UNAVAILABLE", "The change cannot be applied right now. Please tell the tracker owner.");
-      }
-    });
-    const si = indexOfHeaders_(sEntry), gi = indexOfHeaders_(gEntry), li = indexOfHeaders_(lEntry);
+    const sEntry = schemaFor_(CONFIG.SUGGESTIONS_SHEET_NAME), sSheet = ss.getSheetByName(sEntry.name);
+    applyRequireTab_(sSheet, sEntry);
+    const si = indexOfHeaders_(sEntry);
 
     // the suggestion (fresh read, inside the lock)
     const sRows = readSuggestionRows_(sSheet, sEntry);
@@ -129,6 +131,25 @@ function approverApply_(body) {
     if (APPLY_TYPES.indexOf(type) === -1) {
       throw new ApiError("UNSUPPORTED_TYPE", "Only research topic, supervisor, group comment, member detail corrections, new members and member removals can be applied at the moment. Nothing was changed.", { type: type });
     }
+
+    return applyWrite_(ss, id, sug, si, type, null);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/*
+ * Stage 5C: the ONE place that changes the official records. The CALLER MUST HOLD THE SCRIPT LOCK and must have checked the token,
+ * the suggestion (found once, in a fresh read) and its type. Everything is checked before the first write.
+ *   approval = null                      finishes a suggestion that is already APPROVED (action "apply").
+ *   approval = { sheet, sheetRow }       Approve (action "decide"): the same write also marks that Suggestions row APPROVED.
+ * Records, decision and ActivityLog rows succeed together; if any write fails, everything written here is put back.
+ */
+function applyWrite_(ss, id, sug, si, type, approval) {
+    const gEntry = schemaFor_(CONFIG.GROUPS_SHEET_NAME), lEntry = schemaFor_(CONFIG.LOG_SHEET_NAME);
+    const gSheet = ss.getSheetByName(gEntry.name), lSheet = ss.getSheetByName(lEntry.name);
+    [[gSheet, gEntry], [lSheet, lEntry]].forEach(function (p) { applyRequireTab_(p[0], p[1]); });
+    const gi = indexOfHeaders_(gEntry), li = indexOfHeaders_(lEntry);
 
     // never applied twice: the marker row in ActivityLog
     const lLast = lSheet.getLastRow();
@@ -178,47 +199,61 @@ function approverApply_(body) {
     const now = new Date();
     const newVersion = currentVersion + 1;
     let addedRow = 0;                                                   // sheet row of the new Members row, once its write has begun
-    const putBack = function () {
-      oldRaw.forEach(function (o) {
-        try { cellOf(o.c).setValues([[o.raw]]); } catch (ignore) { console.error("apply: could not restore " + o.c.header + " of " + groupId); }
-      });
-      if (addedRow) {                                                   // the new member row is blanked again (the next append reuses it)
-        try { added.sheet.getRange(addedRow, 1, 1, added.entry.columns.length).setValues([added.entry.columns.map(function () { return ""; })]); }
-        catch (ignore) { console.error("apply: could not blank the new Members row " + addedRow + " for " + id); }
+    let logRow = 0, logCount = 0;                                       // the audit rows, once appended
+    const decisionCell = function (h) { return approval.sheet.getRange(approval.sheetRow, si[h] + 1, 1, 1); };
+    const putBack = function () {                                       // returns true only if everything was restored
+      let clean = true;
+      const attempt = function (what, fn) { try { fn(); } catch (ignore) { clean = false; console.error("apply: could not restore " + what + " for " + id); } };
+      if (approval) {
+        attempt("Status", function () { decisionCell("Status").setValues([[sug[si["Status"]]]]); });
+        attempt("Decided At", function () { decisionCell("Decided At").setValues([[sug[si["Decided At"]]]]); });
       }
+      oldRaw.forEach(function (o) { attempt(o.c.header + " of " + groupId, function () { cellOf(o.c).setValues([[o.raw]]); }); });
+      if (addedRow) {                                                   // the new member row is blanked again (the next append reuses it)
+        attempt("the new Members row " + addedRow, function () { added.sheet.getRange(addedRow, 1, 1, added.entry.columns.length).setValues([added.entry.columns.map(function () { return ""; })]); });
+      }
+      if (logRow) {                                                     // audit rows of a change that is being undone
+        attempt("the ActivityLog rows", function () { lSheet.getRange(logRow, 1, logCount, lEntry.columns.length).setValues(new Array(logCount).fill(lEntry.columns.map(function () { return ""; }))); });
+      }
+      return clean;
     };
     try {
-      if (added) { addedRow = added.sheet.getLastRow() + 1; appendRows_(added.sheet, added.entry, [added.row]); }   // the member is inserted first; the marker comes last
+      if (added) { addedRow = added.sheet.getLastRow() + 1; appendRows_(added.sheet, added.entry, [added.row]); }   // the member is inserted first
       plan.cells.forEach(function (c) { cellOf(c).setValues([[c.value]]); });
       cellOf({ header: "Updated At" }).setValues([[now]]);
-      cellOf({ header: "Version" }).setValues([[newVersion]]);          // the commit point of the group row
+      cellOf({ header: "Version" }).setValues([[newVersion]]);
+      if (approval) {
+        decisionCell("Decided At").setValues([[now]]);
+        decisionCell("Status").setValues([["APPROVED"]]);
+      }
+      SpreadsheetApp.flush();                                           // a delayed write error surfaces here, while it can still be undone
+      const rows = [];                                                  // one append, so the audit rows are written together or not at all
+      if (approval) rows.push([now, DECIDE_LOG_ACTIONS.APPROVED, id, groupId, "PENDING", "APPROVED", "RECORDS_CHANGED"]);
+      rows.push([now, APPLY_LOG_ACTION, id, groupId,
+        JSON.stringify(Object.assign({}, plan.before, { version: currentVersion })), JSON.stringify(Object.assign({}, plan.after, { version: newVersion })), "APPLIED"]);
+      const start = lSheet.getLastRow() + 1;
+      appendRows_(lSheet, lEntry, rows);                                // the "applied" marker: last
+      logRow = start; logCount = rows.length;
+      SpreadsheetApp.flush();
     } catch (err) {
-      putBack();
-      console.error("apply: could not update the group " + groupId + " for " + id + ": " + (err && err.message ? err.message : err));
-      throw new ApiError("SERVER_ERROR", "The change could not be applied. Nothing was changed. Please try again.");
+      const clean = putBack();
+      console.error("apply: " + id + " failed for group " + groupId + ": " + (err && err.message ? err.message : err));
+      throw new ApiError("SERVER_ERROR", clean ? "The change could not be applied. Nothing was changed. Please try again."
+        : "The change failed and could not be fully undone. Do not try again; please tell the tracker owner.");
     }
-
-    // the marker, only now that the update has succeeded
-    try {
-      appendRows_(lSheet, lEntry, [[now, APPLY_LOG_ACTION, id, groupId,
-        JSON.stringify(Object.assign({}, plan.before, { version: currentVersion })), JSON.stringify(Object.assign({}, plan.after, { version: newVersion })), "APPLIED"]]);
-    } catch (logErr) {
-      putBack();
-      console.error("apply: the marker row for " + id + " could not be written, the group " + groupId + " was put back: " + (logErr && logErr.message ? logErr.message : logErr));
-      throw new ApiError("SERVER_ERROR", "The change could not be applied. Nothing was changed. Please try again.");
-    }
-    SpreadsheetApp.flush();
-
-    try { if (typeof CacheService !== "undefined") CacheService.getScriptCache().remove(LIST_CACHE_KEY); }
-    catch (ignore) { console.error("apply: the list cache could not be cleared; it expires by itself within a minute."); }
+    clearListCache_();
 
     return Object.assign({
       ok: true, suggestionId: id, groupId: groupId, type: type, appliedAt: isoUtc_(now), previousVersion: currentVersion, version: newVersion, recordsChanged: true,
       changed: added ? ["New Member"] : plan.cells.map(function (c) { return c.label || c.header; }),
       message: "Suggestion " + id + " was applied: " + plan.message.replace("{group}", groupId)
     }, member ? { memberId: member.memberId } : (added ? { memberId: added.memberId } : {}));
-  } finally {
-    lock.releaseLock();
+}
+
+function applyRequireTab_(sheet, entry) {
+  if (!sheet || inspectHeaders_(sheet, headersOf_(entry)).state !== "match") {
+    console.error("apply: tab '" + entry.name + "' is missing or has unexpected headers (run Set up / verify database).");
+    throw new ApiError("DATABASE_UNAVAILABLE", "The change cannot be applied right now. Please tell the tracker owner.");
   }
 }
 
@@ -235,24 +270,38 @@ function applyProposedText_(raw, what) {
   return text;
 }
 
+// Stage 4: the structured details stored with a suggestion, checked again. null = made before Stage 4 (free text).
+// Details that are present but not valid are refused: the free-text summary is never used in their place.
+function applyDetails_(type, raw) {
+  let o = null;
+  try { o = JSON.parse(String(raw == null ? "" : raw)); } catch (ignore) { return null; }
+  if (!o || typeof o !== "object" || Array.isArray(o) || !o.hasOwnProperty("details")) return null;
+  const checked = suggestCheckDetails_(type, o.details);
+  if (Object.keys(checked.problems).length) throw new ApiError("BAD_DATA", "The details stored with this suggestion are not valid. Nothing was changed.");
+  return checked.details;
+}
+
 // What to write for one suggestion: { cells:[{header, value}], before:{...}, after:{...}, message }. Nothing is written here.
 function applyPlan_(type, newValueRaw, groupRow, gi, member) {
   const cur = function (h) { return listText_(groupRow[gi[h]]); };
+  const details = applyDetails_(type, newValueRaw);
   if (type === "TOPIC") {
-    const topic = applyProposedText_(newValueRaw, "topic");
+    const topic = details ? details.topic : applyProposedText_(newValueRaw, "topic");
     if (topic === cur("Topic")) throw new ApiError("BAD_DATA", "The proposed topic is the same as the current topic, so there is nothing to apply. Nothing was changed.");
     return { cells: [{ header: "Topic", value: topic }], before: { topic: cur("Topic") }, after: { topic: topic }, message: "the research topic of group {group} was updated." };
   }
   if (type === "COMMENT") {
-    const comment = applyProposedText_(newValueRaw, "comment");
+    const comment = details ? details.comment : applyProposedText_(newValueRaw, "comment");
     if (comment === cur("Group Comments")) throw new ApiError("BAD_DATA", "The proposed comment is the same as the current group comments, so there is nothing to apply. Nothing was changed.");
     return { cells: [{ header: "Group Comments", value: comment }], before: { comments: cur("Group Comments") }, after: { comments: comment },
              message: (cur("Group Comments") ? "the group comments of group {group} were updated." : "a group comment was added to group {group}.") };
   }
   if (type === "MEMBER_CORRECT") return applyPlanMember_(newValueRaw, groupRow, gi, member);
   if (type === "MEMBER_REMOVE") return applyPlanRemoval_(groupRow, gi, member);
+  if (type === "LEADER_CONTACT") return applyPlanLeaderContact_(details, groupRow, gi);
   // SUPERVISOR
-  const found = applyParseSupervisor_(applyProposedText_(newValueRaw, "supervisor details"));
+  const found = details ? { name: details.name || null, email: details.email || null, phone: details.phone || null }
+    : applyParseSupervisor_(applyProposedText_(newValueRaw, "supervisor details"));
   const cells = [], before = {}, after = {};
   const take = function (key, header, value, same) {
     if (value === null || same) return;
@@ -266,6 +315,21 @@ function applyPlan_(type, newValueRaw, groupRow, gi, member) {
     cells.push({ header: "Supervisor Status", value: "ASSIGNED" }); before.status = cur("Supervisor Status"); after.status = "ASSIGNED";
   }
   return { cells: cells, before: before, after: after, message: "the supervisor details of group {group} were updated." };
+}
+
+// Stage 4: Team Leader contact. Only the boxes that were filled and differ are written; the other value stays as it is.
+function applyPlanLeaderContact_(details, groupRow, gi) {
+  if (!details) throw new ApiError("BAD_DATA", "The Team Leader contact stored with this suggestion cannot be read. Nothing was changed.");
+  const cur = function (h) { return listText_(groupRow[gi[h]]); };
+  const cells = [], before = {}, after = {};
+  if (details.phone && details.phone.replace(/\D/g, "") !== cur("Leader Phone").replace(/\D/g, "")) {
+    cells.push({ header: "Leader Phone", value: details.phone }); before.leaderPhone = cur("Leader Phone"); after.leaderPhone = details.phone;
+  }
+  if (details.email && details.email.toLowerCase() !== cur("Leader Email").toLowerCase()) {
+    cells.push({ header: "Leader Email", value: details.email }); before.leaderEmail = cur("Leader Email"); after.leaderEmail = details.email;
+  }
+  if (!cells.length) throw new ApiError("BAD_DATA", "The proposed Team Leader contact is the same as the current one, so there is nothing to apply. Nothing was changed.");
+  return { cells: cells, before: before, after: after, message: "the Team Leader contact of group {group} was updated." };
 }
 
 // Free text → { name, email, phone }, each a string or null (not found). One email and one phone number at most: two different ones are refused.
@@ -376,7 +440,9 @@ function applyParseMemberCorrection_(text) {
 }
 
 function applyPlanMember_(newValueRaw, groupRow, gi, member) {
-  const found = applyParseMemberCorrection_(applyProposedText_(newValueRaw, "member correction"));
+  const details = applyDetails_("MEMBER_CORRECT", newValueRaw);
+  const found = details ? { name: details.name || null, regNo: details.regNo || null }
+    : applyParseMemberCorrection_(applyProposedText_(newValueRaw, "member correction"));
   const one = function (v) { return listText_(v).replace(/\s+/g, " "); };
   const lower = function (v) { return cleanSuggestionText_(listText_(v)).replace(/\s+/g, " ").toLowerCase(); };      // invisible characters and spacing do not make two names different
   const cells = [], before = { memberId: member.memberId }, after = { memberId: member.memberId };
@@ -419,7 +485,8 @@ function applyLoadAdd_(ss, sug, si, groupId, gRows, gi) {
   }
   const mi = indexOfHeaders_(mEntry);
   if (listText_(sug[si["Target Member ID"]])) throw new ApiError("BAD_DATA", "The suggestion to add a member names an existing member, so it cannot be applied. Nothing was changed.");
-  const found = applyParseMemberAddition_(applyProposedText_(sug[si["New Value"]], "new member"));
+  const details = applyDetails_("MEMBER_ADD", sug[si["New Value"]]);
+  const found = details || applyParseMemberAddition_(applyProposedText_(sug[si["New Value"]], "new member"));
 
   const last = mSheet.getLastRow();
   const rows = last < 2 ? [] : mSheet.getRange(2, 1, last - 1, mEntry.columns.length).getValues();

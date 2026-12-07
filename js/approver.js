@@ -106,6 +106,11 @@
     byId("ap-in").hidden = !inside;
     const open = byId("approver-open");
     if (open) open.textContent = inside ? "Approver (logged in)" : "Approver Login";
+    const headerOut = byId("approver-header-logout");                // Stage 5A: Log out is also in the header while logged in
+    if (headerOut) headerOut.hidden = !inside;
+    // Stage 5A: tell the rest of the page (the group details) that the login state may have changed, so approver-only controls appear or vanish.
+    // The event carries no token and no data; whether an action is allowed is always decided by the server.
+    document.dispatchEvent(new CustomEvent("approver:change"));
     if (inside) {
       const mins = Math.max(1, Math.round((sessionEndsAt - Date.now()) / 60000));
       byId("ap-in-note").textContent = "Logged in as an approver. This session ends in about " + mins + (mins === 1 ? " minute" : " minutes") + ", or when you log out or reload the page.";
@@ -221,6 +226,8 @@
     byId("ap-cancel").addEventListener("click", () => { byId("ap-password").value = ""; UI.closeModals(); });
     byId("ap-close").addEventListener("click", () => UI.closeModals());
     byId("ap-logout").addEventListener("click", () => { endSession("You are logged out."); UI.closeModals(); });
+    const headerOut = byId("approver-header-logout");               // Stage 5A: same logout, from the header (does not close other dialogs)
+    if (headerOut) headerOut.addEventListener("click", () => { endSession("You are logged out."); if (!byId("approver-modal").hidden) UI.closeModals(); });
     // However the dialog is closed (Close, Cancel, Escape, a tap outside), whatever was typed is wiped from the field.
     new MutationObserver(() => {
       if (byId("approver-modal").hidden) { byId("ap-password").value = ""; byId("ap-password").type = "password"; byId("ap-toggle").textContent = "Show"; byId("ap-toggle").setAttribute("aria-pressed", "false"); }

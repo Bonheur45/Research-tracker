@@ -22,7 +22,7 @@ async function open(browser, opts, reply) {
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.route("**/js/config.js", route => route.fulfill({ contentType: "text/javascript",
-    body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace('API_URL: ""', 'API_URL: "' + URL_API + '"').replace("REFRESH_INTERVAL_MS: 60000", "REFRESH_INTERVAL_MS: 1500") }));
+    body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, 'API_URL: "' + URL_API + '"').replace("REFRESH_INTERVAL_MS: 60000", "REFRESH_INTERVAL_MS: 1500") }));
   await page.route("https://script.google.com/**", route => { requests.push({ method: route.request().method(), url: route.request().url() }); return (reply || (r => r.fulfill({ contentType: "application/json", body: JSON.stringify(fixture) })))(route); });
   await page.goto("file://" + path.join(ROOT, "index.html") + (opts && opts.hash || ""));
   return { ctx, page, errors, requests };
@@ -43,22 +43,22 @@ async function open(browser, opts, reply) {
 
   await p.fill("#search", "iradukunda"); await p.waitForTimeout(300);
   let n = await p.locator(".group-row").count();
-  assert.ok(n >= 1 && n < 12); assert.match(await p.textContent("#summary"), /of 12 groups match/); ok("search by leader name filters (" + n + " match)");
+  assert.ok(n >= 1 && n < 12); assert.match(await p.textContent("#summary"), /of 12 groups/); ok("search by leader name filters (" + n + " match)");
   await p.fill("#search", "MWIZERWA bonheur"); await p.waitForTimeout(300);
   assert.ok((await p.locator(".group-row").count()) >= 1); assert.match(await p.textContent(".row-match"), /Member: MWIZERWA Bonheur \(222000643\)/); ok("search by member name (case-insensitive) finds the group and shows the matching member");
   await p.fill("#search", "222000509"); await p.waitForTimeout(300);
-  assert.strictEqual(await p.locator(".group-row").count(), 1); assert.match(await p.textContent(".row-id"), /RG-0001/); ok("search by registration number finds exactly its group");
+  assert.strictEqual(await p.locator(".group-row").count(), 1); assert.match(await p.textContent(".card-group"), /Group 1/); ok("search by registration number finds exactly its group");
   await p.fill("#search", "traumatic brain military"); await p.waitForTimeout(300);
   assert.strictEqual(await p.locator(".group-row").count(), 1); ok("search by research topic words");
   await p.fill("#search", "zzzz-nothing"); await p.waitForTimeout(300);
   assert.match(await p.textContent("#group-list"), /No group matches/); ok("no match shows a clear message");
-  await p.click("text=Clear search"); await p.waitForTimeout(100);
+  await p.click("text=Show all groups"); await p.waitForTimeout(100);
   assert.strictEqual(await p.locator(".group-row").count(), 12); ok("clear search restores all groups");
 
   await p.click('.group-row[data-group="RG-0001"]');
   await p.waitForSelector("#group-modal:not([hidden])");
   const txt = await p.textContent("#group-detail");
-  ["RG-0001", "Predictors of In-Hospital Mortality", "IRADUKUNDA Emmanuel", "222000839", "eiradukunda81@gmail.com", "0783045719", "MWIZERWA Bonheur", "222000643",
+  ["Group 1", "Predictors of In-Hospital Mortality", "IRADUKUNDA Emmanuel", "222000839", "eiradukunda81@gmail.com", "0783045719", "MWIZERWA Bonheur", "222000643",
    "SHAKA Pascale", "Dr. GBADAMOSI Mojeed Akorede", "gbmojeed@yahoo.com", "0790002177", "No comments."].forEach(x => assert.ok(txt.includes(x), "detail missing: " + x));
   assert.ok(!/Injury\s*\n/.test(txt)); ok("detail: leader+contacts, 4 members with reg numbers, topic, supervisor+contacts, comments");
   assert.strictEqual(await p.locator("#group-detail .member-list li").count(), 4);
@@ -142,6 +142,7 @@ async function open(browser, opts, reply) {
 
   // not configured
   const ctx = await browser.newContext(); const pg = await ctx.newPage();
+  await pg.route("**/js/config.js", r => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, 'API_URL: ""') }));
   await pg.goto("file://" + path.join(ROOT, "index.html")); await pg.waitForSelector(".empty");
   assert.match(await pg.textContent("#live-label"), /NOT CONNECTED/); ok("API_URL empty: 'NOT CONNECTED' message");
   await ctx.close();

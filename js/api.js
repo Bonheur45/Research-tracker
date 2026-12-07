@@ -21,6 +21,7 @@
  *   Api.approverDetail(token, id)           Step 7B  POST action "approverDetail" one suggestion's details (token checked by the server)
  *   Api.approverDecide(token, id, decision) Step 8B  POST action "decide"         records APPROVE / REJECT of a PENDING suggestion (token checked by the server; never retried)
  *   Api.approverApply(token, id)            Step 12B2 POST action "apply"        applies an APPROVED suggestion to ResearchGroups / Members (token checked by the server; never retried)
+ *   Api.approverSetReadiness(token, groupId, "READY"|"UNREADY")  Stage 5A POST action "setReadiness"  marks a group Ready / Unready (token checked by the server; never retried)
  */
 (function () {
   "use strict";
@@ -194,5 +195,21 @@
     } catch (err) { return Promise.reject(err); }
   }
 
-  window.Api = Object.freeze({ ApiClientError, isConfigured, newRequestId, get, post, listGroups, listSuggestions, submitSuggestion, approverUnlock, approverLogout, approverList, approverDetail, approverDecide, approverApply });
+  // Stage 5A: mark one group Ready or Unready (existing backend action "setReadiness", apps-script/Readiness.gs). readiness is "READY" or "UNREADY".
+  // POST only; the token is checked by the server first. NEVER retried automatically: the outcome of a failed request is unknown, so the caller
+  // reloads the list to see the real state. Setting the value a group already has is harmless (changed:false, nothing written).
+  // Resolves to { ok, groupId, readiness, previous, changed, message }.
+  // Rejects with ApiClientError: UNAUTHORIZED, BAD_REQUEST, NOT_FOUND, BUSY, DATABASE_UNAVAILABLE, NETWORK, TIMEOUT, ...
+  function approverSetReadiness(token, groupId, readiness) {
+    try {
+      return post("setReadiness", { token: String(token), groupId: String(groupId), readiness: String(readiness) }).then(data => {
+        if (data.groupId !== String(groupId) || data.readiness !== String(readiness) || typeof data.changed !== "boolean" || (data.previous !== "READY" && data.previous !== "UNREADY")) {
+          throw new ApiClientError("BAD_RESPONSE", "The server sent an unreadable reply. Reload the page to see the group's real status.");
+        }
+        return data;
+      });
+    } catch (err) { return Promise.reject(err); }
+  }
+
+  window.Api = Object.freeze({ ApiClientError, isConfigured, newRequestId, get, post, listGroups, listSuggestions, submitSuggestion, approverUnlock, approverLogout, approverList, approverDetail, approverDecide, approverApply, approverSetReadiness });
 })();

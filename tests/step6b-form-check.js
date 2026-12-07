@@ -26,7 +26,7 @@ async function open(browser, opts) {
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   page.on("dialog", d => { dialogs.push(d.message()); d.dismiss(); });          // default: answer "Cancel" to confirm()
   await page.route("**/js/config.js", route => route.fulfill({ contentType: "text/javascript",
-    body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace('API_URL: ""', 'API_URL: "' + URL_API + '"').replace("REFRESH_INTERVAL_MS: 60000", "REFRESH_INTERVAL_MS: 1500") }));
+    body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, 'API_URL: "' + URL_API + '"').replace("REFRESH_INTERVAL_MS: 60000", "REFRESH_INTERVAL_MS: 1500") }));
   await page.route("https://script.google.com/**", async route => {
     const method = route.request().method();
     requests.push({ method, url: route.request().url() });
@@ -54,7 +54,7 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   await p.waitForSelector("#suggest-modal:not([hidden])");
   assert.strictEqual(await p.locator("#sg-group option").count(), 13); ok("group list has a placeholder and the 12 groups");
   const opts = await p.locator("#sg-type option").allTextContents();
-  assert.deepStrictEqual(opts.slice(1), ["Add a member", "Remove a member", "Correct member details", "Update research topic", "Update supervisor details", "Add or update group comments"]); ok("the six change types are offered, in the requested order");
+  assert.deepStrictEqual(opts.slice(1), ["Add a member", "Remove a member", "Correct member details", "Update research topic", "Update Team Leader contact", "Update supervisor details", "Add or update group comments"]); ok("the six change types are offered, in the requested order");
   assert.ok(!(await visible(p, "#f-member"))); ok("member picker is hidden until a member change is chosen");
   if (shots) await p.screenshot({ path: path.join(shots, "form-desktop-empty.png") });
 
@@ -62,7 +62,7 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   await p.click("#sg-submit");
   assert.match(await p.textContent("#e-group"), /Select your research group/);
   assert.match(await p.textContent("#e-type"), /Select the type of change/);
-  assert.match(await p.textContent("#e-change"), /Enter the proposed change/);
+  assert.ok(await p.isHidden("#e-change") && await p.isHidden("#f-topic"));   // Stage 4: no detail boxes until a type is chosen
   assert.match(await p.textContent("#e-reason"), /Enter a short explanation/);
   assert.strictEqual(await p.evaluate(() => document.activeElement.id), "sg-group");
   assert.ok(await p.isVisible("#sg-alert")); assert.strictEqual(await p.getAttribute("#sg-group", "aria-invalid"), "true"); ok("empty submit: every required field is flagged, focus goes to the first, aria-invalid set");
@@ -80,7 +80,7 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   await p.waitForSelector("#sg-done:not([hidden])");
   assert.match(await p.textContent("#sg-done-title"), /Suggestion submitted/); assert.match(await p.textContent("#sg-done-note"), /S-00001 was saved on .* and is waiting for review/); assert.match(await p.textContent("#sg-done-note"), /official record has not been changed/); ok("valid remove: 'Suggestion submitted' with the Suggestion ID and the submission date; says the official record is unchanged");
   const sum = await p.textContent("#sg-summary");
-  assert.ok(sum.includes("S-00001") && sum.includes("RG-0001") && sum.includes("Remove a member") && sum.includes("She has left the programme.")); ok("summary repeats reference, group, change type, member and explanation");
+  assert.ok(sum.includes("S-00001") && sum.includes("Group 1") && sum.includes("Remove a member") && sum.includes("She has left the programme.")); ok("summary repeats reference, group, change type, member and explanation");
   assert.strictEqual(t.posts.length, 1); const pay1 = t.posts[0];
   assert.strictEqual(pay1.action, "suggest"); assert.strictEqual(pay1.type, "MEMBER_REMOVE"); assert.strictEqual(pay1.groupId, "RG-0001"); assert.strictEqual(pay1.baseVersion, fixture.groups[0].version);
   assert.match(pay1.targetMemberId, /^M-\d{5,}$/); assert.strictEqual(pay1.field, "member"); assert.match(pay1.requestId, /^[0-9a-f]{24}$/);
@@ -88,34 +88,34 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   if (shots) await p.screenshot({ path: path.join(shots, "form-desktop-saved.png") });
   await p.click("#sg-edit");
   assert.ok(await visible(p, "#suggest-form")); assert.strictEqual(await p.inputValue("#sg-group"), "RG-0001"); assert.strictEqual(await p.inputValue("#sg-reason"), ""); assert.strictEqual(await p.inputValue("#sg-type"), ""); ok("'Suggest another change' gives a clean form for the same group");
-  await p.selectOption("#sg-type", "TOPIC"); await p.fill("#sg-change", "Predictors of mortality in Rwandan hospitals"); await p.fill("#sg-reason", "The title was shortened.");
+  await p.selectOption("#sg-type", "TOPIC"); await p.fill("#sg-topic", "Predictors of mortality in Rwandan hospitals"); await p.fill("#sg-reason", "The title was shortened.");
   const idNow = await p.evaluate(() => Suggest.buildPayload().requestId);
   assert.notStrictEqual(idNow, pay1.requestId); assert.strictEqual(await p.evaluate(() => Suggest.buildPayload().requestId), idNow); ok("a new requestId for the next suggestion, stable within one form fill");
   await p.selectOption("#sg-type", "MEMBER_REMOVE");
-  await p.fill("#sg-change", ""); await p.selectOption("#sg-member", { index: 1 });
+  await p.selectOption("#sg-member", { index: 1 });
 
   // changing the type clears the member and the old messages
   await p.selectOption("#sg-type", "TOPIC");
   assert.ok(await p.isHidden("#f-member")); assert.match(await p.textContent("#sg-current-label"), /Current research topic/); ok("changing the type hides the member picker and shows the current topic");
 
   // topic validations
-  await p.fill("#sg-change", "ab"); await p.click("#sg-submit"); assert.match(await p.textContent("#e-change"), /too short/); ok("too-short change is rejected");
+  await p.fill("#sg-topic", "ab"); await p.click("#sg-submit"); assert.match(await p.textContent("#e-topic"), /too short/); ok("too-short change is rejected");
   const currentTopic = (await p.textContent("#sg-current-text")).trim();
-  await p.fill("#sg-change", currentTopic.toUpperCase()); await p.click("#sg-submit"); assert.match(await p.textContent("#e-change"), /same as the current research topic/); ok("topic identical to the current one is rejected (case-insensitive)");
-  await p.fill("#sg-change", "!!! ???"); await p.click("#sg-submit"); assert.match(await p.textContent("#e-change"), /letters or numbers/); ok("symbols-only change is rejected");
-  await p.fill("#sg-change", "Malaria burden among under-five children in Rwanda"); await p.fill("#sg-reason", "too short"); await p.click("#sg-submit");
-  assert.ok(await p.isHidden("#e-change")); assert.match(await p.textContent("#e-reason"), /at least 10/); ok("error clears when the field is fixed; short explanation is rejected");
+  await p.fill("#sg-topic", currentTopic.toUpperCase()); await p.click("#sg-submit"); assert.match(await p.textContent("#e-topic"), /same as the current research topic/); ok("topic identical to the current one is rejected (case-insensitive)");
+  await p.fill("#sg-topic", "!!! ???"); await p.click("#sg-submit"); assert.match(await p.textContent("#e-topic"), /letters or numbers/); ok("symbols-only change is rejected");
+  await p.fill("#sg-topic", "Malaria burden among under-five children in Rwanda"); await p.fill("#sg-reason", "too short"); await p.click("#sg-submit");
+  assert.ok(await p.isHidden("#e-topic")); assert.match(await p.textContent("#e-reason"), /at least 10/); ok("error clears when the field is fixed; short explanation is rejected");
   await p.fill("#sg-reason", "1234567890 !!"); await p.click("#sg-submit"); assert.match(await p.textContent("#e-reason"), /in words/); ok("explanation must contain words");
   await p.fill("#sg-reason", "The title was changed after the proposal defence.");
   assert.strictEqual(await p.textContent("#c-reason"), "49 / 500"); ok("character counter updates live");
-  assert.strictEqual(await p.getAttribute("#sg-reason", "maxlength"), "500"); assert.strictEqual(await p.getAttribute("#sg-change", "maxlength"), "1000"); ok("hard length limits 1000 / 500 on the textareas");
+  assert.strictEqual(await p.getAttribute("#sg-reason", "maxlength"), "500"); assert.strictEqual(await p.getAttribute("#sg-topic", "maxlength"), "1000"); ok("hard length limits 1000 / 500 on the textareas");
 
   // add member
   await p.selectOption("#sg-type", "MEMBER_ADD");
   assert.match(await p.textContent("#sg-current-label"), /Current members \(4\)/); assert.ok(await p.isHidden("#e-change")); ok("changing type clears the old messages; add shows current members");
-  await p.fill("#sg-change", "Someone Else, 222000509"); await p.click("#sg-submit");
-  assert.match(await p.textContent("#e-change"), /already in this group/); ok("add: a registration number that is already in the group is rejected");
-  await p.fill("#sg-change", "<img src=x onerror=window.__xss=1> Jane DOE, 222009999"); await p.click("#sg-submit");
+  await p.fill("#sg-name", "Someone Else"); await p.fill("#sg-regNo", "222000509"); await p.click("#sg-submit");
+  assert.match(await p.textContent("#e-regNo"), /already in this group/); ok("add: a registration number that is already in the group is rejected");
+  await p.fill("#sg-name", "Jane <img src=x onerror=window.__xss=true> DOE"); await p.fill("#sg-regNo", "222009999"); await p.click("#sg-submit");
   await p.waitForSelector("#sg-done:not([hidden])");
   assert.strictEqual(await p.evaluate(() => window.__xss), undefined); assert.ok(await p.locator("#sg-summary img").count() === 0);
   assert.ok((await p.textContent("#sg-summary")).includes("<img src=x")); ok("typed HTML is shown as text and never run");
@@ -143,9 +143,9 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   await p.click("[data-suggest-group]");
   await p.waitForSelector("#suggest-modal:not([hidden])");
   assert.ok(await p.isHidden("#group-modal")); assert.strictEqual(await p.inputValue("#sg-group"), "RG-0008"); assert.strictEqual(await p.evaluate(() => location.hash), ""); ok("'Suggest a change to this group' closes the details and opens the form with that group chosen");
-  await p.selectOption("#sg-type", "COMMENT"); await p.fill("#sg-change", "Group meets every Tuesday.");
+  await p.selectOption("#sg-type", "COMMENT"); await p.fill("#sg-comment", "Group meets every Tuesday.");
   await p.waitForTimeout(3300);                                                  // two automatic refreshes
-  assert.ok(await p.isHidden("#group-modal")); assert.strictEqual(await p.inputValue("#sg-change"), "Group meets every Tuesday."); ok("automatic refresh neither re-opens the details nor wipes the form");
+  assert.ok(await p.isHidden("#group-modal")); assert.strictEqual(await p.inputValue("#sg-comment"), "Group meets every Tuesday."); ok("automatic refresh neither re-opens the details nor wipes the form");
   assert.ok(t.requests.every(r => (r.method === "GET" && /action=list/.test(r.url)) || (r.method === "POST" && r.url === URL_API))); assert.strictEqual(t.posts.length, 2); ok("the session made only GET ?action=list and the two POSTs to the web-app URL; invalid forms and Cancel sent nothing");
   assert.deepStrictEqual(t.errors, []); ok("no console or page errors on desktop");
   await t.ctx.close();
@@ -159,7 +159,8 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   await p.tap("#suggest-open"); await p.waitForSelector("#suggest-modal:not([hidden])");
   assert.ok((await overflow()) <= 0);
   const box = await p.locator("#suggest-modal .modal").boundingBox(); assert.ok(box.width >= 374 && box.height >= 660); ok("phone: the form fills the screen");
-  for (const sel of ["#sg-group", "#sg-type", "#sg-change", "#sg-reason"]) {
+  await p.selectOption("#sg-group", "RG-0001"); await p.selectOption("#sg-type", "TOPIC");
+  for (const sel of ["#sg-group", "#sg-type", "#sg-topic", "#sg-reason"]) {
     const fs16 = await p.$eval(sel, e => parseFloat(getComputedStyle(e).fontSize)); const h = (await p.locator(sel).boundingBox()).height;
     assert.ok(fs16 >= 16 && h >= 44, sel + " font " + fs16 + " height " + h);
   }
@@ -171,7 +172,7 @@ const visible = (p, sel) => p.locator(sel).isVisible();
   const sub = await p.locator("#sg-submit").boundingBox(); assert.ok(sub.y + sub.height <= 667 + 1); ok("phone: Submit stays reachable at the bottom of the screen");
   assert.ok((await overflow()) <= 0);
   if (shots) await p.screenshot({ path: path.join(shots, "form-phone-errors.png") });
-  await p.fill("#sg-change", "Dr. Jane Smith, jane.smith@example.org, +250 788 000 000"); await p.fill("#sg-reason", "Our supervisor was confirmed last week.");
+  await p.fill("#sg-name", "Dr. Jane Smith"); await p.fill("#sg-email", "jane.smith@example.org"); await p.fill("#sg-phone", "+250 788 000 000"); await p.fill("#sg-reason", "Our supervisor was confirmed last week.");
   await p.tap("#sg-submit"); await p.waitForSelector("#sg-done:not([hidden])");
   assert.ok((await overflow()) <= 0);
   if (shots) await p.screenshot({ path: path.join(shots, "form-phone-saved.png") });
@@ -184,7 +185,7 @@ const visible = (p, sel) => p.locator(sel).isVisible();
     const p = t.page;
     await p.click("#suggest-open"); await p.waitForSelector("#suggest-modal:not([hidden])");
     await p.selectOption("#sg-group", "RG-0001"); await p.selectOption("#sg-type", type || "TOPIC");
-    await p.fill("#sg-change", change || "Predictors of mortality in Rwandan hospitals"); await p.fill("#sg-reason", "The title was shortened after review.");
+    await p.fill("#sg-topic", change || "Predictors of mortality in Rwandan hospitals"); await p.fill("#sg-reason", "The title was shortened after review.");
     return p;
   }
   // server refuses with field errors
@@ -242,6 +243,7 @@ const visible = (p, sel) => p.locator(sel).isVisible();
 
   /* ---------------- before the groups are loaded ---------------- */
   const ctx = await browser.newContext(); const q = await ctx.newPage();
+  await q.route("**/js/config.js", r => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, 'API_URL: ""') }));
   await q.goto("file://" + path.join(ROOT, "index.html")); await q.waitForSelector(".empty");
   assert.ok(await q.isDisabled("#suggest-open")); ok("not connected: the Suggest a Change button stays disabled");
   assert.strictEqual(await q.evaluate(() => Api.submitSuggestion({ requestId: "abcdefgh1234" }).then(() => "sent", e => e.code)), "NOT_CONNECTED".replace("NOT_CONNECTED", "NOT_CONFIGURED")); ok("not connected: Api.submitSuggestion refuses with NOT_CONFIGURED (nothing to send to)");

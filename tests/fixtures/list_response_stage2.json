@@ -1,0 +1,2026 @@
+{
+ "ok": true,
+ "generatedAt": "2026-12-07T21:20:01Z",
+ "counts": {
+  "groups": 35,
+  "members": 137
+ },
+ "summary": {
+  "pendingSuggestions": 3,
+  "readiness": {
+   "READY": 0,
+   "UNREADY": 35
+  }
+ },
+ "groups": [
+  {
+   "groupId": "RG-0001",
+   "label": "Group 1",
+   "groupLabel": "Group 1",
+   "groupNumber": 1,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "IRADUKUNDA Emmanuel",
+    "email": "eiradukunda81@gmail.com",
+    "phone": "0783045719",
+    "regNo": "222000839"
+   },
+   "topic": "Predictors of In-Hospital Mortality Among Traumatic Brain Injury \nPatients Admitted at Rwanda Military Teaching Hospital, 2025.",
+   "supervisor": {
+    "name": "Dr. GBADAMOSI Mojeed Akorede",
+    "email": "gbmojeed@yahoo.com",
+    "phone": "0790002177",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00001",
+     "name": "MWIZERWA Bonheur",
+     "regNo": "222000643",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00002",
+     "name": "SHAKA Pascale",
+     "regNo": "222000509",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00003",
+     "name": "IRAGUHA Valens",
+     "regNo": "222000866",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00004",
+     "name": "IRADUKUNDA Emmanuel",
+     "regNo": "222000839",
+     "isLeader": true,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0002",
+   "label": "Group 2",
+   "groupLabel": "Group 2",
+   "groupNumber": 2,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Leonce Hirwa",
+    "email": "leoncehirwa21@gmail.com",
+    "phone": "0781705720",
+    "regNo": "222000686"
+   },
+   "topic": "The Spectrum of Autoimmune Blistering Diseases in Patients Visiting CHUK: A Five-Year Retrospective Study, 2022-2026",
+   "supervisor": {
+    "name": "Dr AMANI Uwajeni Alice",
+    "email": "",
+    "phone": "+250 788 455 211",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00005",
+     "name": "Leonce HIRWA",
+     "regNo": "222000686",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00006",
+     "name": "Moses NSHIMIYIMANA",
+     "regNo": "222000893",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00007",
+     "name": "Adeline ISHIMWE",
+     "regNo": "222001152",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00008",
+     "name": "Rwibutso Parfait Bonheur",
+     "regNo": "222000371",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0003",
+   "label": "Group 3",
+   "groupLabel": "Group 3",
+   "groupNumber": 3,
+   "memberCount": 4,
+   "pendingSuggestions": 1,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Protais Mukunzi",
+    "email": "protaismukunzi355@gmail.com",
+    "phone": "+250789108073",
+    "regNo": "222000817"
+   },
+   "topic": "Assessing Knowledge, Attitudes, and Practices Toward Cosmetic Surgery Among Healthcare Providers at CHUK, Kigali.",
+   "supervisor": {
+    "name": "Professor Faustin NTIRENGANYA",
+    "email": "fostino21@yahoo.fr",
+    "phone": "+250788732667",
+    "status": "ASSIGNED"
+   },
+   "comments": "A comment about the group",
+   "version": 2,
+   "members": [
+    {
+     "memberId": "M-00009",
+     "name": "Protais MUKUNZI",
+     "regNo": "222000817",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00010",
+     "name": "Divine Kelly TETA",
+     "regNo": "222001094",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00011",
+     "name": "Ben Shalom BYISHIMO",
+     "regNo": "222000726",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00012",
+     "name": "Fabrice Bonheur ARAKIZA",
+     "regNo": "222000291",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 1
+  },
+  {
+   "groupId": "RG-0004",
+   "label": "Group 4",
+   "groupLabel": "Group 4",
+   "groupNumber": 4,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Egide Ndayambaje",
+    "email": "",
+    "phone": "",
+    "regNo": "222000879"
+   },
+   "topic": "Prevalence of Prolapsed Lumbar Intervertebral Disc Among Patients Presenting with Low Back Pain at Rwanda Military Referral and Teaching Hospital: A Five-Year Retrospective Study (2021–2025)",
+   "supervisor": {
+    "name": "Prof Nkusi Agabe Emmanuel",
+    "email": "",
+    "phone": "",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00013",
+     "name": "HABYARIMANA Rafiki",
+     "regNo": "222000394",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00014",
+     "name": "Ndayambaje Egide",
+     "regNo": "222000879",
+     "isLeader": true,
+     "position": 2
+    },
+    {
+     "memberId": "M-00015",
+     "name": "UMUGANWA Assumpta",
+     "regNo": "222000577",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00016",
+     "name": "NABAYO Dieudonné",
+     "regNo": "222000536",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0005",
+   "label": "Group 5",
+   "groupLabel": "Group 5",
+   "groupNumber": 5,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "HIMBAZIMANA Elyse Christian",
+    "email": "himbazimanaelysechristian@gmail.com",
+    "phone": "+250784296662",
+    "regNo": "222000137"
+   },
+   "topic": "Risk Factors Associated with Postoperative Peritonitis Among Adult Patients Who Underwent Laparotomy at CHUK in 2025.",
+   "supervisor": {
+    "name": "Dr. Justin BAYISENGA",
+    "email": "bayijusbucyana@yahoo.fr",
+    "phone": "+250 788 641 306",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00017",
+     "name": "IRADUKUNDA Devotha",
+     "regNo": "222000745",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00018",
+     "name": "Imanizabayo Chantal",
+     "regNo": "222001093",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00019",
+     "name": "Ahmedelkhatem Abdelgader",
+     "regNo": "224021619",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00020",
+     "name": "HIMBAZIMANA Elyse Christian",
+     "regNo": "222000137",
+     "isLeader": true,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0006",
+   "label": "Group 6",
+   "groupLabel": "Group 6",
+   "groupNumber": 6,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Berayo Giraso Sandrine Erica",
+    "email": "ericasandrineberayogiraso@gmail.com",
+    "phone": "0791079828",
+    "regNo": "222000298"
+   },
+   "topic": "Preferences for medical student among surgical and non surgical specialities in residency",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00021",
+     "name": "Agasaro Lisa",
+     "regNo": "222000048",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00022",
+     "name": "Izihirwa Hitimana Sandrine",
+     "regNo": "222000290",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00023",
+     "name": "Izabayo Martin",
+     "regNo": "222001102",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00024",
+     "name": "Berayo Giraso Sandrine Erica",
+     "regNo": "222000298",
+     "isLeader": true,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0007",
+   "label": "Group 7",
+   "groupLabel": "Group 7",
+   "groupNumber": 7,
+   "memberCount": 4,
+   "pendingSuggestions": 2,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "IRADUKUNDA JEAN DAMOUR",
+    "email": "iradukuundajeandamour@gmail.com",
+    "phone": "0783532213",
+    "regNo": "222000751"
+   },
+   "topic": "\"ASSESSMENT OF HOLISTIC CARE DELIVERY FOR PATIENTS AND CAREGIVERS IN HEALTHY CARE SETTINGS IN RWANDA\", PHYSICAL , BIOLOGICAL, PSYCHOLOGICAL, MENTAL, EMOTIONAL , SOCIAL AND SPIRITUAL WELL BEING.",
+   "supervisor": {
+    "name": "DR MUKESHIMANA OLIVA",
+    "email": "omukeshimana3@gmail.com; omukeshimana@pih.org",
+    "phone": "+250 788 769 582",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00025",
+     "name": "IRADUKUNDA JEAN DAMOUR",
+     "regNo": "222000751",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00026",
+     "name": "UWASE Mariam",
+     "regNo": "222000347",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00027",
+     "name": "MUHIRWA Parfait",
+     "regNo": "222001180",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00028",
+     "name": "ISHIMWE Regis",
+     "regNo": "222000531",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 2
+  },
+  {
+   "groupId": "RG-0008",
+   "label": "Group 8",
+   "groupLabel": "Group 8",
+   "groupNumber": 8,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "MUKUNDWA Anne Barbara",
+    "email": "annebarbaramukundwa@gmail.com",
+    "phone": "0786290469",
+    "regNo": "222000441"
+   },
+   "topic": "“Exploring the Knowledge, Attitudes, and Practices related to mosquito net use among University of Rwanda students in 2027\"",
+   "supervisor": {
+    "name": "Dr NDUWAYEZU RICHARD",
+    "email": "nradose@gmail.com",
+    "phone": "+250 788 610 373",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00029",
+     "name": "MUKUNDWA ANNE BARBARA",
+     "regNo": "222000441",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00030",
+     "name": "UWURUKUNDO BAZIGA MIREILLE",
+     "regNo": "222000653",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00031",
+     "name": "KAZIHISE ANGE",
+     "regNo": "222000296",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00032",
+     "name": "MUGISHA FRANCOIS REGIS",
+     "regNo": "222000969",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0009",
+   "label": "Group 9",
+   "groupLabel": "Group 9",
+   "groupNumber": 9,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Rugambwa Davis",
+    "email": "rugambwadavis@gmail.com",
+    "phone": "0784785921",
+    "regNo": "222000907"
+   },
+   "topic": "Basic surgical skills Knowledge, Clinical Exposure, and Confidence Among Clinical Year Medical Students from the University of Rwanda: A Cross-Sectional Analytic Study",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00033",
+     "name": "Rugambwa Davis",
+     "regNo": "222000907",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00034",
+     "name": "⁠Kwizera Igirukwayo Abel",
+     "regNo": "222000641",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00035",
+     "name": "⁠Ishimwe Eliane",
+     "regNo": "221008677",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00036",
+     "name": "⁠Izihirwe Fiona Orphin",
+     "regNo": "222000328",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0010",
+   "label": "Group 10",
+   "groupLabel": "Group 10",
+   "groupNumber": 10,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "IZERE HARELIMANA Marie Elyse",
+    "email": "izerehelyse@gmal.com",
+    "phone": "0786 133 752",
+    "regNo": "222001173"
+   },
+   "topic": "Prevalence and associated factors of surgical site infections after ceasarean section at hospital.",
+   "supervisor": {
+    "name": "MUTABAZI Jean De La Croix",
+    "email": "cmutabazi@chub.rw",
+    "phone": "0785089990",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00037",
+     "name": "IZERE HARELIMANA Marie Elyse",
+     "regNo": "222001173",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00038",
+     "name": "ITANGISHAKA Sylvie",
+     "regNo": "222000435",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00039",
+     "name": "TWIZERIMANA Odille",
+     "regNo": "222000506",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00040",
+     "name": "ISEZERANO Albertine UWIMANA",
+     "regNo": "222000505",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0011",
+   "label": "Group 11",
+   "groupLabel": "Group 11",
+   "groupNumber": 11,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Merci Nsabyumukiza",
+    "email": "nsabyumukizam100@gmail.com",
+    "phone": "+250 783 164 791",
+    "regNo": "222000679"
+   },
+   "topic": "Assessment of Knowledge and Perceived Barriers Regarding Electrocardiogram (ECG) Interpretation Among 3rd, 4th, 5th and 6thYear Medical Students",
+   "supervisor": {
+    "name": "Dr Muhumuza Ndamage Stephen",
+    "email": "stephen20130@gmail.com",
+    "phone": "+250788671928",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00041",
+     "name": "Merci NSABYUMUKIZA",
+     "regNo": "222000679",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00042",
+     "name": "Umutoni Arlette",
+     "regNo": "222000957",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00043",
+     "name": "Delice IKIREZI",
+     "regNo": "222000836",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00044",
+     "name": "Modestin Nahimana",
+     "regNo": "222000283",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0012",
+   "label": "Group 12",
+   "groupLabel": "Group 12",
+   "groupNumber": 12,
+   "memberCount": 3,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "CYUZUZO Ange Nelly",
+    "email": "nellyntwari@gmail.com",
+    "phone": "+250 788 487 594",
+    "regNo": ""
+   },
+   "topic": "Topic: Eclampsia\nresearch title: ''Maternal and Perinatal Outcomes of Placenta Praevia and Placenta Accreta Spectrum at Rwanda Military Teaching Hospital (RMTH): A Retrospective cross-sectional Study (2023–2025)''",
+   "supervisor": {
+    "name": "Dr GASHEMA Heritier",
+    "email": "gashtier@gmail.com",
+    "phone": "+250 788 553 773",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00045",
+     "name": "DUSHIME FREDY",
+     "regNo": "222000667",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00046",
+     "name": "DUSHIME UWINEZA IRENE",
+     "regNo": "222000928",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00047",
+     "name": "MUSHINZIMANA Eric",
+     "regNo": "222000678",
+     "isLeader": false,
+     "position": 3
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0013",
+   "label": "Group 13",
+   "groupLabel": "Group 13",
+   "groupNumber": 13,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "UWIMANA Kevine",
+    "email": "kevineuwimana01@gmail.com",
+    "phone": "0789663508",
+    "regNo": "222000609"
+   },
+   "topic": "Prevalence and Risk Factors of Self-Medication Among University Students",
+   "supervisor": {
+    "name": "Dr Chriatian MUGABO",
+    "email": "chrismug10@gmail.com",
+    "phone": "",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00048",
+     "name": "UWIMANA Kevine",
+     "regNo": "222000609",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00049",
+     "name": "MUNEZERO Emelyse",
+     "regNo": "222000564",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00050",
+     "name": "MUTESI Aimée Delice",
+     "regNo": "2220006632",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00051",
+     "name": "UWIZEYIMANA JOSELYNE",
+     "regNo": "",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0014",
+   "label": "Group 14",
+   "groupLabel": "Group 14",
+   "groupNumber": 14,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "RUKUNDO EMMANUEL",
+    "email": "emmanuel11rukundo@gmail.com",
+    "phone": "0784217891",
+    "regNo": "222001049"
+   },
+   "topic": "Assessment of knowledge, awareness, and attitude regarding refractive errors among undergraduate students at UR Remera campus",
+   "supervisor": {
+    "name": "Dr Raphael NDAHIMANA",
+    "email": "ndahimana.raphael@gmail.com; r.ndahimana@ur.ac.rw",
+    "phone": "+250(789926345); +(250)725007166",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00052",
+     "name": "RUKUNDO EMMANUEL",
+     "regNo": "222001049",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00053",
+     "name": "UMUHOZA Alpha",
+     "regNo": "222000367",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00054",
+     "name": "UWAYISABA Aline",
+     "regNo": "222000436",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00055",
+     "name": "TWIZERIMANA Eric",
+     "regNo": "222000978",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0015",
+   "label": "Group 15",
+   "groupLabel": "Group 15",
+   "groupNumber": 15,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "TWIRAGIJIMANA Joseph",
+    "email": "josephtwiragijimana@gmail.com",
+    "phone": "0784416562",
+    "regNo": "222000092"
+   },
+   "topic": "Knowledge, attitude, and practice toward self-medication among university students.",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00056",
+     "name": "TWIRAGIJIMANA Joseph",
+     "regNo": "222000092",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00057",
+     "name": "SHIMWA AIMEE NADEGE",
+     "regNo": "222000485",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00058",
+     "name": "UWINGABIRE FLORA",
+     "regNo": "222000302",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00059",
+     "name": "IGISUBIZO   SAMUEL",
+     "regNo": "222000852",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0016",
+   "label": "Group 16",
+   "groupLabel": "Group 16",
+   "groupNumber": 16,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "SHIMWAYESU Isaac",
+    "email": "isaacshimwayesu1@gmail.com",
+    "phone": "0790981251",
+    "regNo": "222000407"
+   },
+   "topic": "Factors Associated with Poor Glycemic Control Among Patients with Type 2 Diabetes Mellitus. A Retrospective Study at CHUB Rwanda.",
+   "supervisor": {
+    "name": "Dr NIYONSENGA Otto",
+    "email": "niyot10@gmail.com",
+    "phone": "0788 888 579",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00060",
+     "name": "SHIMWAYESU Isaac",
+     "regNo": "222000407",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00061",
+     "name": "NKUNDINTWARI Jean de Dieu",
+     "regNo": "222000647",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00062",
+     "name": "TUYIZERE Olive",
+     "regNo": "222000639",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00063",
+     "name": "NSHIMYUMUKIZA Jean de Dieu",
+     "regNo": "222000886",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0017",
+   "label": "Group 17",
+   "groupLabel": "Group 17",
+   "groupNumber": 17,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "",
+    "email": "emmanuelkubwimana535@gmail.com",
+    "phone": "0791228960",
+    "regNo": ""
+   },
+   "topic": "“Physical Activity Practices Among Breast Cancer Patients Undergoing Treatment",
+   "supervisor": {
+    "name": "Dr.Pascal BIHIZIMANA",
+    "email": "pbihizimana2013@gmail.com",
+    "phone": "",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00064",
+     "name": "Jean IMANIRUTABYOSE",
+     "regNo": "222000670",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00065",
+     "name": "Anitha UWIMPUHWE",
+     "regNo": "222000929",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00066",
+     "name": "KUBWIMANA Emmanuel",
+     "regNo": "222000827",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00067",
+     "name": "DUSHIMUMUKIZA Promesse",
+     "regNo": "222001061",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0018",
+   "label": "Group 18",
+   "groupLabel": "Group 18",
+   "groupNumber": 18,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "TUYISENGE Jean Paul",
+    "email": "jeanpault965@gmail.com",
+    "phone": "0786349273",
+    "regNo": "222000831"
+   },
+   "topic": "Burden and associated factors of malnutrition among hospotalized patients in the internal medicine department.",
+   "supervisor": {
+    "name": "DUFATANYE Erhard",
+    "email": "erhardufatanye@gmail.com",
+    "phone": "0786 686 820",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00068",
+     "name": "TUYISENGE Jean Paul",
+     "regNo": "222000831",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00069",
+     "name": "MUGISHA MUTABAZI Maurin",
+     "regNo": "222001067",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00070",
+     "name": "MISIGARO Jean Claude",
+     "regNo": "222000526",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00071",
+     "name": "NIYOMUFASHA Solange",
+     "regNo": "222000648",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0019",
+   "label": "Group 19",
+   "groupLabel": "Group 19",
+   "groupNumber": 19,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "TURIKUMWENAYO Arcade",
+    "email": "turi.arcade04@gmail.com",
+    "phone": "0782457324",
+    "regNo": "222000818"
+   },
+   "topic": "Prevelence, Ultrasonographic patterns, and Clinical indications of fatty liver disease among Patients Undergoing Abdominal ultrasound at CHUB.",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00072",
+     "name": "TURIKUMWENAYO Arcade",
+     "regNo": "222000818",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00073",
+     "name": "IRADUKUNDA Yves Dieudonne",
+     "regNo": "222000275",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00074",
+     "name": "UWIDUHAYE Joyeuse",
+     "regNo": "222000292",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00075",
+     "name": "MPANO Terance",
+     "regNo": "222000994",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0020",
+   "label": "Group 20",
+   "groupLabel": "Group 20",
+   "groupNumber": 20,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Gisele UMUMARARUNGU",
+    "email": "ugisele07@gmail.com",
+    "phone": "+250 783 644 358",
+    "regNo": "222000439"
+   },
+   "topic": "Prevalence of Surgical Site Infections in Rwandan hospitals",
+   "supervisor": {
+    "name": "Dr Justin Abayisenga",
+    "email": "bayijusbucyana@yahoo.fr",
+    "phone": "+250 788 641 306",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00076",
+     "name": "Christa Mikamiro",
+     "regNo": "222000759",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00077",
+     "name": "Bonheur Dushimimana",
+     "regNo": "222001279",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00078",
+     "name": "Jean Paul NIYOMUHOZA",
+     "regNo": "222000712",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00079",
+     "name": "Gisele UMUMARARUNGU",
+     "regNo": "222000439",
+     "isLeader": true,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0021",
+   "label": "Group 21",
+   "groupLabel": "Group 21",
+   "groupNumber": 21,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Fabrice ISHIMWE",
+    "email": "fabishimwe2k@gmail.com",
+    "phone": "+250787702681",
+    "regNo": "222000591"
+   },
+   "topic": "Academic Stress as a Predictor of Mental Health Challenges and Help-Seeking Behavior Among Students at the College of Medicine and Health Sciences, University of Rwanda.",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00080",
+     "name": "Fabrice ISHIMWE",
+     "regNo": "222000591",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00081",
+     "name": "Nathalie Bukoko ISIMBI",
+     "regNo": "222000454",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00082",
+     "name": "Jean Claude Ashimwe MURENZI",
+     "regNo": "218001297",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00083",
+     "name": "Wilson NDIZEYE",
+     "regNo": "222000520",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0022",
+   "label": "Group 22",
+   "groupLabel": "Group 22",
+   "groupNumber": 22,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "UWUBUNTU KIMENYI Valentin",
+    "email": "valubuntu2018@gmail.com",
+    "phone": "0786749513",
+    "regNo": "222001301"
+   },
+   "topic": "Knowledge, Attitudes, and Practices Regarding Breast Self-Examination Among Female Undergraduate Students at the University of Rwanda: A Cross-Sectional Study, 2026/2027",
+   "supervisor": {
+    "name": "Jean luc MWIZERWA",
+    "email": "jeanlucmwizerwa@gmail.com",
+    "phone": "+250 726 279 656",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00084",
+     "name": "UWUBUNTU KIMENYI Valentin",
+     "regNo": "222001301",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00085",
+     "name": "⁠ Uyizera Evelyne",
+     "regNo": "222000364",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00086",
+     "name": "TUYISENGE FIACRE",
+     "regNo": "222000920",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00087",
+     "name": "⁠UWITONZE Ines",
+     "regNo": "222000494",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0023",
+   "label": "Group 23",
+   "groupLabel": "Group 23",
+   "groupNumber": 23,
+   "memberCount": 3,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Mugenga Elyse",
+    "email": "mugengaelyse96@gmail.com",
+    "phone": "0722095645",
+    "regNo": "222000549"
+   },
+   "topic": "Medical Students' Perceptions of the Need for Simulation-Based Training in Trauma Management at Rwandan Teaching Hospitals.",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00088",
+     "name": "Methode Yusufu Abdoulkarim",
+     "regNo": "222000522",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00089",
+     "name": "NIYOGUHIMBAZWA NGOGA PATRICK",
+     "regNo": "222000472",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00090",
+     "name": "Mugenga Elyse",
+     "regNo": "222000549",
+     "isLeader": true,
+     "position": 3
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0024",
+   "label": "Group 24",
+   "groupLabel": "Group 24",
+   "groupNumber": 24,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Twagirayesu Jean Baptiste",
+    "email": "tbapisteange@gmail.com",
+    "phone": "0786846772",
+    "regNo": "222000922"
+   },
+   "topic": "prevalence and clinical patterns of Chronic suppurative Otitis Media among patients attending ENT/ OPD at RMTH",
+   "supervisor": {
+    "name": "Gasana Edgar",
+    "email": "gedgaki2015@gmail.com",
+    "phone": "+250 788 821 357",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00091",
+     "name": "Twgirayesu Jean Baptiste",
+     "regNo": "222000922",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00092",
+     "name": "KWIZERA Mireille Emerance",
+     "regNo": "222000719",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00093",
+     "name": "Ronald NTAGANDA",
+     "regNo": "220018526",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00094",
+     "name": "Angelo Dusengiyumva",
+     "regNo": "221032048",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0025",
+   "label": "Group 25",
+   "groupLabel": "Group 25",
+   "groupNumber": 25,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Impano Keza Divine",
+    "email": "ikezadi2003@gmail.com",
+    "phone": "+250784976436",
+    "regNo": "222000332"
+   },
+   "topic": "Clinical profile and outcomes of acute poisoning among patients admitted  to the emergency  department at chub",
+   "supervisor": {
+    "name": "Prof. Twagirumugabe Theogene",
+    "email": "twagirumugabe@gmail.com",
+    "phone": "0788 539 904",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00095",
+     "name": "Chance MUGISHA",
+     "regNo": "222000994",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00096",
+     "name": "Uwamahoro clarisse",
+     "regNo": "222000815",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00097",
+     "name": "Impano keza Divine",
+     "regNo": "222000332",
+     "isLeader": true,
+     "position": 3
+    },
+    {
+     "memberId": "M-00098",
+     "name": "IGIRANEZA Dina",
+     "regNo": "222000395",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0026",
+   "label": "Group 26",
+   "groupLabel": "Group 26",
+   "groupNumber": 26,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Kamanzi Herve TUYISHIME",
+    "email": "hervetk2@gmail.com",
+    "phone": "+250789611447",
+    "regNo": "222000165"
+   },
+   "topic": "Assessment of Post-Discharge Medication Adherence, Appointment Compliance, and Patient Readiness for mobile Health Reminders in Chronic Care Wards.",
+   "supervisor": {
+    "name": "Col Dr John Bukuru",
+    "email": "",
+    "phone": "+25088754769",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00099",
+     "name": "Kamanzi Herve TUYISHIME",
+     "regNo": "222000165",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00100",
+     "name": "Mizab Babiker Mustafa Abdallah",
+     "regNo": "224021333",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00101",
+     "name": "Jean Pierre KURADUSENGE",
+     "regNo": "222000413",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00102",
+     "name": "Paul Niyonkuru",
+     "regNo": "222000448",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0027",
+   "label": "Group 27",
+   "groupLabel": "Group 27",
+   "groupNumber": 27,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "IRASUBIZA Antipas",
+    "email": "twese5k@gmail.com",
+    "phone": "0787663776",
+    "regNo": "222001155"
+   },
+   "topic": "Exploring the Role of Artificial Intelligence in Supporting Clinical Reasoning Among Medical Students in Rwanda",
+   "supervisor": {
+    "name": "Dr. Jackson Ndekezi",
+    "email": "jkndekezi@gmail.com",
+    "phone": "07873777077",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00103",
+     "name": "IRASUBIZA Antipas",
+     "regNo": "222001155",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00104",
+     "name": "Twese hozana chaste",
+     "regNo": "222001055",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00105",
+     "name": "DUSINGIZE Aubin",
+     "regNo": "222000804",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00106",
+     "name": "INGABIRE Letitia",
+     "regNo": "222000445",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0028",
+   "label": "Group 28",
+   "groupLabel": "Group 28",
+   "groupNumber": 28,
+   "memberCount": 3,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Divin NDUWIMANA",
+    "email": "nduwimanadivin33@gmail.com",
+    "phone": "+250785571484",
+    "regNo": "222000424"
+   },
+   "topic": "\"Sexual and Reproductive Health Knowledge, Experiences, and Protection Needs of Adolescents with Down Syndrome in Rwanda\".",
+   "supervisor": {
+    "name": "Prof. Leon MUTESA",
+    "email": "l.mutesa@ur.ac.rw",
+    "phone": "+250788451013",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00107",
+     "name": "Divin NDUWIMANA",
+     "regNo": "222000424",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00108",
+     "name": "Simpliste ISANO",
+     "regNo": "222001033",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00109",
+     "name": "Olivier NDAYISHIMIYE",
+     "regNo": "222000870",
+     "isLeader": false,
+     "position": 3
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0029",
+   "label": "Group 29",
+   "groupLabel": "Group 29",
+   "groupNumber": 29,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "IZIVUGIRA Theoneste",
+    "email": "izivugirat@gmail.com",
+    "phone": "",
+    "regNo": "222001091"
+   },
+   "topic": "Prevalence of diabetic ketoacidosis (DKA)and their associated factors among adult above 40 years old with type 2 diabetes.",
+   "supervisor": {
+    "name": "Niyodusenga Alphonse",
+    "email": "niyodalph@yahoo.fr",
+    "phone": "+250788581592",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00110",
+     "name": "IZIVUGIRA Theoneste",
+     "regNo": "222001091",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00111",
+     "name": "Murekatete Clarisse",
+     "regNo": "222000342",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00112",
+     "name": "IZABAYO Martha",
+     "regNo": "222000655",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00113",
+     "name": "Uwineza joyeuse",
+     "regNo": "222000788",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0030",
+   "label": "Group 30",
+   "groupLabel": "Group 30",
+   "groupNumber": 30,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "MUNEZERO Dieudonne",
+    "email": "",
+    "phone": "0780154874",
+    "regNo": "222000563"
+   },
+   "topic": "Assessment of postoperative pain management practices among patients undergoing major surgery in Rwanda.",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00114",
+     "name": "MUNEZERO Dieudonne",
+     "regNo": "222000563",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00115",
+     "name": "ISIRADUHENDA MERC",
+     "regNo": "222000872",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00116",
+     "name": "MWIZERWA Patrick",
+     "regNo": "222000438",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00117",
+     "name": "MUJYASIYONI Elisee",
+     "regNo": "222000359",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0031",
+   "label": "Group 31",
+   "groupLabel": "Group 31",
+   "groupNumber": 31,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "NSABIMANA Gervais",
+    "email": "nsabimanagervais0@gmail.com",
+    "phone": "250786732671",
+    "regNo": "222000279"
+   },
+   "topic": "Predictors of Mortality and Neurological Outcomes Following Emergency Craniotomy for Traumatic Brain Injury at  Tertiary Hospitals in Rwanda",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00118",
+     "name": "NSABIMANA Gervais",
+     "regNo": "222000279",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00119",
+     "name": "IRAKOZE Clovis",
+     "regNo": "222000919",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00120",
+     "name": "ICYITEGETSE Placide",
+     "regNo": "222000987",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00121",
+     "name": "NIKUZE Claudine",
+     "regNo": "222001314",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0032",
+   "label": "Group 32",
+   "groupLabel": "Group 32",
+   "groupNumber": 32,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Muzungu shaban kevin",
+    "email": "muzungu.shaban.kevin@gmail.com",
+    "phone": "+250789734755",
+    "regNo": "222000916"
+   },
+   "topic": "Awareness and perception of pathological anxiety among university students in Kigali",
+   "supervisor": {
+    "name": "Dr MUDENGE charles",
+    "email": "",
+    "phone": "+250 788 312 895",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00122",
+     "name": "MUZUNGU Shaban Kevin",
+     "regNo": "222000916",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00123",
+     "name": "IRUMVA Serge",
+     "regNo": "222000637",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00124",
+     "name": "SHIMIRWA Honorine",
+     "regNo": "222001277",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00125",
+     "name": "SANO pascaline",
+     "regNo": "222000673",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0033",
+   "label": "Group 33",
+   "groupLabel": "Group 33",
+   "groupNumber": 33,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "ISHIMWE Aime Aimable",
+    "email": "ishimweaimeaimable01@gmail.com",
+    "phone": "0791308684",
+    "regNo": "222000587"
+   },
+   "topic": "Prevalence and pattern of self-medication among medical students in University of Rwanda.",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00126",
+     "name": "ISHIMWE Aime Aimable",
+     "regNo": "222000587",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00127",
+     "name": "BIZIMANA Salimin",
+     "regNo": "2220001083",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00128",
+     "name": "CYUZUZO Cynthia",
+     "regNo": "222000355",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00129",
+     "name": "TUYISINGIZE Adolphe",
+     "regNo": "222001019",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0034",
+   "label": "Group 34",
+   "groupLabel": "Group 34",
+   "groupNumber": 34,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Mukabalisa Alice",
+    "email": "mukabalisa.b.alice@gmail.com",
+    "phone": "+250783908888",
+    "regNo": "222000408"
+   },
+   "topic": "Barriers to Malaria Treatment Adherence in Rwanda: A Qualitative Study",
+   "supervisor": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "status": "NOT_YET"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00130",
+     "name": "Gerard MUTAGOMA",
+     "regNo": "222001013",
+     "isLeader": false,
+     "position": 1
+    },
+    {
+     "memberId": "M-00131",
+     "name": "MUKABALISA  Alice",
+     "regNo": "222000408",
+     "isLeader": true,
+     "position": 2
+    },
+    {
+     "memberId": "M-00132",
+     "name": "Muhire Thierry",
+     "regNo": "222000973",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00133",
+     "name": "Olga Pamela MUKAMISHA",
+     "regNo": "222001236",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  },
+  {
+   "groupId": "RG-0035",
+   "label": "Group 35",
+   "groupLabel": "Group 35",
+   "groupNumber": 35,
+   "memberCount": 4,
+   "pendingSuggestions": 0,
+   "readiness": {
+    "status": "UNREADY"
+   },
+   "leader": {
+    "name": "Uwitonze Viacule",
+    "email": "uwitonzeviacule11@gmail.com",
+    "phone": "0781617654",
+    "regNo": "222001015"
+   },
+   "topic": "Knowledge, Attitude and Practice towards Emergency Contraception among Students of University Of Rwanda",
+   "supervisor": {
+    "name": "Mfitumukiza Jerome",
+    "email": "jerome.mfitumukiza@yahoo.fr",
+    "phone": "0788640509",
+    "status": "ASSIGNED"
+   },
+   "comments": "",
+   "version": 1,
+   "members": [
+    {
+     "memberId": "M-00134",
+     "name": "Uwitonze Viacule",
+     "regNo": "222001015",
+     "isLeader": true,
+     "position": 1
+    },
+    {
+     "memberId": "M-00135",
+     "name": "Byiringiro constantin",
+     "regNo": "222000294",
+     "isLeader": false,
+     "position": 2
+    },
+    {
+     "memberId": "M-00136",
+     "name": "Karangwa elyce christella",
+     "regNo": "222000596",
+     "isLeader": false,
+     "position": 3
+    },
+    {
+     "memberId": "M-00137",
+     "name": "Muhire Pascal",
+     "regNo": "221011192",
+     "isLeader": false,
+     "position": 4
+    }
+   ],
+   "ready": false,
+   "pendingCount": 0
+  }
+ ]
+}

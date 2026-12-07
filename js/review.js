@@ -7,9 +7,13 @@
  * changed since it was suggested). Step 8A added Approve and Reject buttons to PENDING suggestions, each behind a confirmation. Step 8B
  * connects them: submitDecision() sends the decision to the server's "decide" action (Api.approverDecide). The SERVER decides whether
  * it is accepted (valid session, suggestion still PENDING, not decided before); this page only shows what the server answered. A decision
- * records APPROVED / REJECTED only: the group's official record is not changed in this step.
+ * records APPROVED / REJECTED. Stage 5C: Approve also updates the official record in that same request; Reject never does.
+ * Stage 5C: "Approved, not yet applied" now appears only for leftovers of the earlier two-step approval.
  * Step 12B5: each row of "Approved, not yet applied" has an Apply button that calls the existing "apply" action (Api.approverApply), shows the
  * server's success or failure message, and re-reads the list. One apply at a time; a second click is ignored; the server still refuses ALREADY_APPLIED.
+ *
+ * Stage 5B: every message the server sends that is shown here goes through friendly(), which shows a permanent Group ID such as RG-0003 as
+ * "Group 3" (display only; nothing stored or sent changes). Suggestion references (S-00001) are left as they are. No other behaviour changed.
  *
  * SECURITY RULES (do not weaken)
  *   - This page holds no suggestion data of its own. Everything comes from POST actions "approverList" / "approverDetail", and the
@@ -28,7 +32,7 @@
   const TYPE_LABELS = {
     MEMBER_ADD: "Add a member", MEMBER_REMOVE: "Remove a member", MEMBER_CORRECT: "Correct member details",
     MEMBER_NAME: "Correct member details", MEMBER_REG: "Correct member details",
-    TOPIC: "Update research topic", SUPERVISOR: "Update supervisor details", COMMENT: "Add or update group comments", OTHER: "Other change"
+    TOPIC: "Update research topic", SUPERVISOR: "Update supervisor details", COMMENT: "Add or update group comments", LEADER_CONTACT: "Update Team Leader contact", OTHER: "Other change"
   };
   const NOTE_MAX = 300;               // keep equal to DECIDE_NOTE_MAX in apps-script/Decide.gs
   const STATUS_WORDS = { PENDING: "pending", APPROVED: "approved", REJECTED: "rejected" };
@@ -53,6 +57,8 @@
   }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   function clean(v) { return String(v == null ? "" : v).replace(/[​-‏⁠-⁤﻿‪-‮­]/g, "").replace(/\s+/g, " ").trim(); }
+  // Stage 5B: server wording may contain a permanent Group ID (for example in an apply failure). Show the friendly name, keep everything else as sent.
+  function friendly(text) { return String(text == null ? "" : text).replace(/\b(?:group\s+)?(RG-\d+)\b/gi, (all, id) => UI.groupLabel(id.toUpperCase())); }
 
   function formatDate(iso) {
     const d = new Date(iso);
@@ -65,7 +71,7 @@
     if (code === "NOT_CONFIGURED") return "The tracker is not connected yet.";
     if (code === "TIMEOUT") return "The server took too long to respond. Please try again.";
     if (code === "NETWORK") return "Could not reach the server. Check your connection and try again.";
-    return (err && err.message) || "Something went wrong. Please try again.";
+    return friendly((err && err.message) || "Something went wrong. Please try again.");
   }
 
   // The session ended on the server's say-so: go to the login screen. Returns true if it was that kind of error.
@@ -109,7 +115,7 @@
           el("span", { "class": "status status-" + (STATUS_WORDS[s.status] || "pending") }, s.status)
         ]),
         el("span", { "class": "track-type row-meta-block" }, TYPE_LABELS[s.type] || TYPE_LABELS.OTHER),
-        el("span", { "class": "track-group row-meta-block" }, [el("strong", null, s.groupId), topic ? " · " + topic : ""]),
+        el("span", { "class": "track-group row-meta-block" }, [el("strong", null, UI.groupLabel(s.groupId)), topic ? " · " + topic : ""]),
         el("span", { "class": "track-date row-meta-block" }, "Submitted " + formatDate(s.submittedAt))
       ]);
       row.addEventListener("click", () => openDetail(s.suggestionId));
@@ -133,7 +139,7 @@
     if (!text) { n.hidden = true; n.textContent = ""; return; }
     n.className = isError ? "notice" : "notice notice-ok";
     n.setAttribute("role", isError ? "alert" : "status");
-    n.textContent = text; n.hidden = false;
+    n.textContent = friendly(text); n.hidden = false;
     n.focus();
   }
 
@@ -178,7 +184,7 @@
     if (!waiting.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
     byId("ap-waiting-title").textContent = "Approved, not yet applied (" + waitingTotal + ")";
-    noteEl.textContent = "These were approved, but the group's official record has not been updated.";
+    noteEl.textContent = "These were approved by the earlier two-step process, but the group's official record has not been updated.";
     box.appendChild(rowList(waiting, true));
     if (waitingTotal > waiting.length) box.appendChild(el("p", { "class": "track-more" }, "Showing the oldest " + waiting.length + " of " + waitingTotal + "."));
   }
@@ -259,7 +265,7 @@
 
     box.appendChild(fieldList([
       { label: "Type", value: TYPE_LABELS[s.type] || TYPE_LABELS.OTHER },
-      { label: "Group", value: s.groupId + (topic ? " · " + topic : "") },
+      { label: "Group", value: UI.groupLabel(s.groupId) + (topic ? " · " + topic : "") },
       { label: "Submitted", value: formatDate(s.submittedAt) },
       { label: "Group version", value: s.currentVersion == null ? "" : String(s.currentVersion) }
     ]));
@@ -286,25 +292,6 @@
     return Api.approverDecide(token, s.suggestionId, decision, note);
   }
 
-  // Step 12B2: after a successful APPROVE, ask the server to apply the approved suggestion (Api.approverApply -> action "apply").
-  // Never retried automatically. Never rejects: the decision is already saved, so every outcome is shown in the decision box.
-  function applyApproved(box, s, decided, mine) {
-    const token = window.Approver.getToken();
-    if (!token) { window.Approver.expire(); return Promise.resolve(); }
-    return Api.approverApply(token, s.suggestionId).then(applied => {
-      if (mine !== session) return;
-      loadList();                                              // applying changes the group's version, so the queue is refreshed again
-      if (!box.isConnected) return;
-      showClosed(box, applied.message, false, "APPROVED");
-    }).catch(err => {
-      if (mine !== session) return;
-      if (sessionEnded(err)) return;
-      if (!box.isConnected) return;
-      const unknown = err && (err.code === "NETWORK" || err.code === "TIMEOUT" || err.code === "BAD_RESPONSE");
-      showClosed(box, "Your approval was saved, but the group's official record was " + (unknown ? "possibly " : "NOT ") + "updated. " + errorText(err), true, "APPROVED");
-    });
-  }
-
   function decisionSection(s) {
     if (s.status === "APPROVED" && s.applied !== true) {        // Step 12B4: approved, and not (or not known to be) applied
       return section("Decision", el("p", { "class": "notice", role: "status", id: "ap-unapplied" }, s.applied === false
@@ -321,7 +308,7 @@
 
   function showChoice(box, s, message) {
     clear(box);
-    if (message) box.appendChild(el("p", { "class": "notice notice-ok", role: "status", id: "ap-decision-result" }, message));
+    if (message) box.appendChild(el("p", { "class": "notice notice-ok", role: "status", id: "ap-decision-result" }, friendly(message)));
     box.appendChild(el("p", { "class": "detail-text muted" }, "This suggestion stays PENDING until a decision is submitted."));
     const approve = el("button", { type: "button", "class": "btn", id: "ap-approve" }, "Approve");
     const reject = el("button", { type: "button", "class": "btn btn-reject", id: "ap-reject" }, "Reject");
@@ -334,7 +321,7 @@
   // title in line with what the server says (status is one of APPROVED / REJECTED, otherwise the tag is left alone).
   function showClosed(box, message, isError, status) {
     clear(box);
-    const note = el("p", { "class": isError ? "notice" : "notice notice-ok", role: isError ? "alert" : "status", id: "ap-decision-result", tabindex: "-1" }, message);
+    const note = el("p", { "class": isError ? "notice" : "notice notice-ok", role: isError ? "alert" : "status", id: "ap-decision-result", tabindex: "-1" }, friendly(message));
     box.appendChild(note);
     const title = byId("ap-detail-title");
     const tag = title && title.querySelector(".status");
@@ -370,12 +357,12 @@
     const panel = el("div", { "class": "confirm" + (approving ? "" : " confirm-reject"), role: "group", "aria-labelledby": "ap-confirm-title" }, [
       el("p", { "class": "confirm-title", id: "ap-confirm-title" }, (approving ? "Approve" : "Reject") + " suggestion " + s.suggestionId + "?"),
       el("p", { "class": "detail-text" }, approving
-        ? "You are about to approve this suggestion for group " + s.groupId + ". Please confirm."
-        : "You are about to reject this suggestion for group " + s.groupId + ". Please confirm."),
+        ? "You are about to approve this suggestion for " + UI.groupLabel(s.groupId) + ". Please confirm."
+        : "You are about to reject this suggestion for " + UI.groupLabel(s.groupId) + ". Please confirm."),
       s.needsFreshReview || s.groupMissing
         ? el("p", { "class": "detail-text confirm-warn" }, "Reminder: the group's record has changed since this was suggested.") : null,
       el("p", { "class": "detail-text muted" }, approving
-        ? "This approves the suggestion and then applies it to the group's official record. It cannot be changed afterwards."
+        ? "This approves the suggestion and updates the group's official record in one step. It cannot be changed afterwards. If it cannot be applied, nothing changes and it stays pending."
         : "This records your decision only. It cannot be changed afterwards, and the group's record is not updated yet.")
     ]);
     let noteBox = null, noteCount = null;
@@ -399,7 +386,6 @@
       submitDecision(decision, s, noteText).then(result => {
         if (mine !== session || (result && result.expired)) return;
         loadList();                                            // the queue and the count now come from the server again
-        if (approving) return applyApproved(box, s, result, mine);   // Step 12B2: an approval is followed by the apply step
         if (!box.isConnected) return;                          // the person left the details meanwhile; the list refresh above is enough
         showClosed(box, result.message, false, result.status);
       }).catch(err => {

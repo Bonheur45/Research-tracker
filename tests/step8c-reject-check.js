@@ -51,7 +51,7 @@ async function open(browser, ctxOpts, cfg) {
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.route("**/js/config.js", route => route.fulfill({ contentType: "text/javascript",
-    body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace('API_URL: ""', 'API_URL: "' + URL_API + '"').replace("REFRESH_INTERVAL_MS: 60000", "REFRESH_INTERVAL_MS: 0") }));
+    body: fs.readFileSync(path.join(ROOT, "js", "config.js"), "utf8").replace(/API_URL: "[^"]*"/, 'API_URL: "' + URL_API + '"').replace("REFRESH_INTERVAL_MS: 60000", "REFRESH_INTERVAL_MS: 0") }));
   await page.route("https://script.google.com/**", async route => {
     const req = route.request(), method = req.method(), url = req.url();
     requests.push({ method, url, type: req.headers()["content-type"] || "" });

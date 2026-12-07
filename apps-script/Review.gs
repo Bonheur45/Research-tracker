@@ -138,6 +138,7 @@ function reviewLoad_() {
     if (!id || groups.hasOwnProperty(id)) return;
     groups[id] = {
       topic: listText_(r[gi["Topic"]]), comments: listText_(r[gi["Group Comments"]]), version: Number(r[gi["Version"]]) || 1,
+      leader: { name: listText_(r[gi["Leader Name"]]), email: listText_(r[gi["Leader Email"]]), phone: listText_(r[gi["Leader Phone"]]) },
       supervisor: { name: listText_(r[gi["Supervisor Name"]]), email: listText_(r[gi["Supervisor Email"]]), phone: listText_(r[gi["Supervisor Phone"]]), status: listText_(r[gi["Supervisor Status"]]) },
       members: []
     };
@@ -163,7 +164,7 @@ function reviewLoad_() {
     seen[id] = true;
     const type = listText_(r[si["Type"]]);
     const when = new Date(r[si["Submitted At"]]);
-    const proposal = reviewParseProposal_(r[si["New Value"]]);
+    const proposal = reviewParseProposal_(r[si["New Value"]], type);
     suggestions.push({
       id: id, groupId: listText_(r[si["Group ID"]]), type: SUGGESTION_TYPES.indexOf(type) === -1 ? "OTHER" : type, status: status,
       targetMemberId: listText_(r[si["Target Member ID"]]), field: listText_(r[si["Field"]]), oldValue: listText_(r[si["Old Value"]]),
@@ -177,13 +178,19 @@ function reviewLoad_() {
 
 /* ------------------------------- shaping ---------------------------------- */
 
+// Stage 4: when "details" is stored, the text shown is rebuilt from it, so the approver sees exactly what Apply.gs would write.
 // "New Value" is JSON {"proposedChange","explanation"} (Suggest.gs). A cell that is not that JSON is shown as the proposed change as it is.
-function reviewParseProposal_(raw) {
+function reviewParseProposal_(raw, type) {
   const text = String(raw == null ? "" : raw);
   try {
     const o = JSON.parse(text);
     if (o && typeof o === "object" && !Array.isArray(o)) {
-      return { proposedChange: reviewClean_(o.proposedChange, REVIEW_TEXT_MAX, false), explanation: reviewClean_(o.explanation, REVIEW_TEXT_MAX, false) };
+      let proposed = o.proposedChange;
+      if (o.hasOwnProperty("details")) {
+        const checked = suggestCheckDetails_(type, o.details);
+        proposed = Object.keys(checked.problems).length ? "The details stored with this suggestion cannot be read, so it cannot be applied." : suggestSummary_(type, checked.details);
+      }
+      return { proposedChange: reviewClean_(proposed, REVIEW_TEXT_MAX, false), explanation: reviewClean_(o.explanation, REVIEW_TEXT_MAX, false) };
     }
   } catch (ignore) { /* fall through */ }
   return { proposedChange: reviewClean_(text, REVIEW_TEXT_MAX, false), explanation: "" };
@@ -196,6 +203,7 @@ function reviewCurrent_(s, group, member, data) {
     case "TOPIC": return [{ label: "Topic", value: reviewClean_(group.topic, REVIEW_TEXT_MAX, true) }];
     case "COMMENT": return [{ label: "Group comments", value: reviewClean_(group.comments, REVIEW_TEXT_MAX, false) }];
     case "SUPERVISOR": return reviewSupervisorLines_(group.supervisor);
+    case "LEADER_CONTACT": return [{ label: "Team Leader", value: reviewClean_(group.leader.name, 200, true) }].concat(reviewContactLines_(group.leader));
     case "MEMBER_REMOVE": case "MEMBER_CORRECT": case "MEMBER_NAME": case "MEMBER_REG":
       if (!member) return [{ label: "Member", value: "This member is not in the group's record." }];
       return [{ label: "Name", value: reviewClean_(member.name, 200, true) }, { label: "Reg. number", value: reviewClean_(member.regNo, 100, true) },
@@ -216,10 +224,16 @@ function reviewAtSubmission_(s) {
     case "TOPIC": return [{ label: "Topic", value: reviewClean_(o.topic, REVIEW_TEXT_MAX, true) }];
     case "COMMENT": return [{ label: "Group comments", value: reviewClean_(o.comments, REVIEW_TEXT_MAX, false) }];
     case "SUPERVISOR": return reviewSupervisorLines_(o);
+    case "LEADER_CONTACT": return reviewContactLines_(o);
     case "MEMBER_REMOVE": case "MEMBER_CORRECT": case "MEMBER_NAME": case "MEMBER_REG":
       return [{ label: "Name", value: reviewClean_(o.name, 200, true) }, { label: "Reg. number", value: reviewClean_(o.regNo, 100, true) }];
     default: return [];
   }
+}
+
+function reviewContactLines_(c) {
+  c = c || {};
+  return [{ label: "Phone", value: reviewClean_(c.phone, 100, true) }, { label: "Email", value: reviewClean_(c.email, 200, true) }];
 }
 
 function reviewSupervisorLines_(sup) {

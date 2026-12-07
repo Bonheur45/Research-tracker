@@ -7,8 +7,10 @@
  *   "Suggestion submitted" with the Suggestion ID, or a clear error with their answers kept. The page never changes a group record.
  *
  * The payload (buildPayload) is what is posted:
- *   { type, groupId, baseVersion, targetMemberId, field, proposedChange, explanation, requestId }
- *   type  MEMBER_ADD | MEMBER_REMOVE | MEMBER_CORRECT | TOPIC | SUPERVISOR | COMMENT
+ *   { type, groupId, baseVersion, targetMemberId, field, details, proposedChange, explanation, requestId }
+ *   type  MEMBER_ADD | MEMBER_REMOVE | MEMBER_CORRECT | TOPIC | SUPERVISOR | COMMENT | LEADER_CONTACT
+ *   details      Stage 4: one value per box ({topic} / {comment} / {name,email,phone} / {phone,email} / {name,regNo} / {}); blank boxes left out
+ *   proposedChange  a readable summary of details; only a backend older than Stage 4 reads it
  *   baseVersion  the group's Version when the visitor chose the group (stale-suggestion check)
  *   requestId    one per form fill; reused when the outcome is unknown (network failure) so the server never saves it twice;
  *                new after a success, after the server refused the suggestion, and after the form is reset
@@ -22,39 +24,44 @@
 
   const byId = id => document.getElementById(id);
 
-  /* What each type of change asks for. */
+  /* What each type of change asks for. "boxes" are the detail inputs shown, in order, with their labels. */
   const TYPES = {
+    LEADER_CONTACT: {
+      label: "Update Team Leader contact", field: "leader", needsMember: false, showCurrent: "leader",
+      boxes: { phone: "Team Leader’s phone number", email: "Team Leader’s email address" },
+      hint: "Fill in the phone number, the email address, or both. A box left empty keeps what is recorded now."
+    },
     MEMBER_ADD: {
-      label: "Add a member", field: "member", needsMember: false, changeRequired: true,
-      changeLabel: "New member’s name and registration number",
-      hint: "Write the full name, then the registration number. Example: Jane DOE, 222000123",
-      showCurrent: "members"
+      label: "Add a member", field: "member", needsMember: false, showCurrent: "members",
+      boxes: { name: "New member’s full name", regNo: "New member’s registration number" },
+      hint: "Both boxes are needed."
     },
     MEMBER_REMOVE: {
-      label: "Remove a member", field: "member", needsMember: true, changeRequired: false,
-      changeLabel: "Proposed change (optional)",
-      hint: "Choose the member above. You can add details here if needed."
+      label: "Remove a member", field: "member", needsMember: true, boxes: {},
+      hint: "Choose the member above and explain why below."
     },
     MEMBER_CORRECT: {
-      label: "Correct member details", field: "member", needsMember: true, changeRequired: true,
-      changeLabel: "Corrected details",
-      hint: "Choose the member above, then write the correct name and/or registration number."
+      label: "Correct member details", field: "member", needsMember: true,
+      boxes: { name: "Correct full name", regNo: "Correct registration number" },
+      hint: "Choose the member above, then fill in only what is wrong. A box left empty keeps what is recorded now."
     },
     TOPIC: {
-      label: "Update research topic", field: "topic", needsMember: false, changeRequired: true,
-      changeLabel: "New research topic", hint: "Write the full topic as it should appear.", showCurrent: "topic"
+      label: "Update research topic", field: "topic", needsMember: false, showCurrent: "topic",
+      boxes: { topic: "New research topic" }, hint: "Write the full topic as it should appear."
     },
     SUPERVISOR: {
-      label: "Update supervisor details", field: "supervisor", needsMember: false, changeRequired: true,
-      changeLabel: "New supervisor details",
-      hint: "Write the supervisor’s name, and email or phone if you know them.", showCurrent: "supervisor"
+      label: "Update supervisor details", field: "supervisor", needsMember: false, showCurrent: "supervisor",
+      boxes: { name: "Supervisor’s name", phone: "Supervisor’s phone number", email: "Supervisor’s email address" },
+      hint: "Fill in only what should change. A box left empty keeps what is recorded now."
     },
     COMMENT: {
-      label: "Add or update group comments", field: "comments", needsMember: false, changeRequired: true,
-      changeLabel: "Comment to add or the updated comment",
-      hint: "Write the comment exactly as it should appear.", showCurrent: "comments"
+      label: "Add or update group comments", field: "comments", needsMember: false, showCurrent: "comments",
+      boxes: { comment: "Comment to add or the updated comment" }, hint: "Write the comment exactly as it should appear."
     }
   };
+  const BOXES = ["topic", "comment", "name", "regNo", "phone", "email"];
+  const SUMMARY_ORDER = { SUPERVISOR: ["name", "email", "phone"], LEADER_CONTACT: ["phone", "email"] };   // as suggestSummary_ in Suggest.gs
+  const SUMMARY_LABELS = { name: "Name", email: "Email", phone: "Phone", regNo: "Reg. number" };
 
   /* ------------------------------ text helpers ------------------------------ */
 
@@ -83,6 +90,7 @@
     if (!g) return null;
     return {
       groupId: g.groupId, version: g.version, topic: g.topic, comments: g.comments,
+      leader: { name: g.leader.name, email: g.leader.email, phone: g.leader.phone },
       supervisor: { name: g.supervisor.name, email: g.supervisor.email, phone: g.supervisor.phone },
       members: g.members.map(m => ({ memberId: m.memberId, name: m.name, regNo: m.regNo, isLeader: !!m.isLeader }))
     };
@@ -99,7 +107,7 @@
   function fillGroups(selectedId) {
     const sel = byId("sg-group");
     resetSelect(sel, "Select your research group");
-    groups().forEach(g => sel.appendChild(option(g.groupId, g.groupId + " · " + (short(g.topic, 70) || "Topic not provided"))));
+    groups().forEach(g => sel.appendChild(option(g.groupId, UI.groupLabel(g.groupId) + " · " + (short(g.topic, 70) || "Topic not provided"))));
     sel.value = selectedId || "";
   }
 
@@ -117,10 +125,11 @@
 
   function showError(key, message) {
     const p = byId("e-" + key), box = byId("f-" + key);
-    const input = byId({ group: "sg-group", type: "sg-type", member: "sg-member", change: "sg-change", reason: "sg-reason" }[key]);
+    const input = byId("sg-" + key);                            // "change" is the message about the boxes as a whole: no input of its own
     p.textContent = message || "";
     p.hidden = !message;
     box.classList.toggle("has-error", !!message);
+    if (!input) return;
     if (message) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
   }
 
@@ -133,6 +142,11 @@
     }
     if (t.showCurrent === "topic") return { label: "Current research topic", text: oneLine(snapshot.topic) || "No topic recorded." };
     if (t.showCurrent === "comments") return { label: "Current group comments", text: normalise(snapshot.comments) || "No comments yet." };
+    if (t.showCurrent === "leader") {
+      const l = snapshot.leader;
+      return { label: "Current Team Leader contact", text: (oneLine(l.name) || "Leader not provided") +
+        "\nPhone: " + (oneLine(l.phone) || "not provided") + "\nEmail: " + (oneLine(l.email) || "not provided") };
+    }
     if (t.showCurrent === "supervisor") {
       const s = snapshot.supervisor, parts = [oneLine(s.name), oneLine(s.email), oneLine(s.phone)].filter(Boolean);
       return { label: "Current supervisor", text: parts.length ? parts.join(" · ") : "No supervisor proposed yet." };
@@ -147,20 +161,51 @@
     const t = TYPES[byId("sg-type").value];
     byId("f-member").hidden = !(t && t.needsMember && snapshot);
     const ready = !!(t && snapshot);
-    byId("l-change").textContent = t ? t.changeLabel : "Proposed change";
     byId("h-change").textContent = ready ? t.hint : "Choose a research group and a type of change first.";
-    byId("sg-change").setAttribute("aria-required", t && !t.changeRequired ? "false" : "true");
+    BOXES.forEach(k => {
+      const shown = ready && Object.prototype.hasOwnProperty.call(t.boxes, k);
+      byId("f-" + k).hidden = !shown;
+      if (shown) byId("l-" + k).textContent = t.boxes[k];
+    });
     const info = currentInfo();
     byId("sg-current").hidden = !info;
     if (info) { byId("sg-current-label").textContent = info.label; byId("sg-current-text").textContent = info.text; }
   }
 
   function updateCounters() {
-    byId("c-change").textContent = byId("sg-change").value.length + " / " + LIMITS.changeMax;
-    byId("c-reason").textContent = byId("sg-reason").value.length + " / " + LIMITS.reasonMax;
+    ["topic", "comment", "reason"].forEach(k => {
+      byId("c-" + k).textContent = byId("sg-" + k).value.length + " / " + (k === "reason" ? LIMITS.reasonMax : LIMITS.changeMax);
+    });
   }
 
   /* ------------------------------ validation ------------------------------ */
+
+  function currentType() { return TYPES[byId("sg-type").value] || null; }
+  // The value of one box as it will be sent. "" when the box is not part of the chosen type.
+  function boxValue(k) {
+    const t = currentType();
+    if (!t || !Object.prototype.hasOwnProperty.call(t.boxes, k)) return "";
+    return k === "topic" || k === "comment" ? normalise(byId("sg-" + k).value) : oneLine(byId("sg-" + k).value);
+  }
+  function details() {
+    const out = {};
+    BOXES.forEach(k => { const v = boxValue(k); if (v) out[k] = v; });
+    return out;
+  }
+  function digitsOf(v) { return String(v == null ? "" : v).replace(/\D/g, ""); }
+
+  // Box by box. The server checks the same again (suggestCheckDetails_ in Suggest.gs); only its check counts.
+  function checkLong(k, empty) {
+    const t = currentType();
+    if (!t || !t.boxes[k]) return "";
+    const v = boxValue(k);
+    if (!v) return empty;
+    if (v.length < LIMITS.changeMin) return "This is too short.";
+    if (v.length > LIMITS.changeMax) return "This is too long (maximum " + LIMITS.changeMax + " characters).";
+    if (!/[A-Za-zÀ-ɏ0-9]/.test(v)) return "Please use letters or numbers.";
+    if (v.charAt(0) === "=") return "The text cannot start with the = sign.";
+    return "";
+  }
 
   // Each returns an error message, or "" when the field is fine.
   const CHECK = {
@@ -169,29 +214,62 @@
       if (!id) return "Select your research group.";
       return groups().some(g => g.groupId === id) && snapshot && snapshot.groupId === id ? "" : "That research group is not in the list. Please choose again.";
     },
-    type() { return TYPES[byId("sg-type").value] ? "" : "Select the type of change."; },
+    type() { return currentType() ? "" : "Select the type of change."; },
     member() {
-      const t = TYPES[byId("sg-type").value];
+      const t = currentType();
       if (!t || !t.needsMember) return "";
       const id = byId("sg-member").value;
       if (!id) return t === TYPES.MEMBER_REMOVE ? "Select the member to remove." : "Select the member whose details need correcting.";
       return memberById(id) ? "" : "That member is not in this group. Please choose again.";
     },
-    change() {
-      const t = TYPES[byId("sg-type").value];
-      const v = normalise(byId("sg-change").value);
-      if (!v) return t && !t.changeRequired ? "" : "Enter the proposed change.";
-      if (v.length < LIMITS.changeMin) return "The proposed change is too short.";
-      if (v.length > LIMITS.changeMax) return "The proposed change is too long (maximum " + LIMITS.changeMax + " characters).";
-      if (!/[A-Za-zÀ-ɏ0-9]/.test(v)) return "Please use letters or numbers in the proposed change.";
-      if (t && snapshot) {
-        if (t === TYPES.TOPIC && same(v, snapshot.topic)) return "This is the same as the current research topic.";
-        if (t === TYPES.COMMENT && same(v, snapshot.comments)) return "This is the same as the current group comments.";
-        if (t === TYPES.MEMBER_ADD) {
-          if (!/[A-Za-zÀ-ɏ]/.test(v)) return "Include the new member’s name.";
-          const dup = snapshot.members.filter(m => oneLine(m.regNo) && v.replace(/\s+/g, "").toLowerCase().indexOf(oneLine(m.regNo).replace(/\s+/g, "").toLowerCase()) !== -1)[0];
-          if (dup) return "That registration number is already in this group (" + (oneLine(dup.name) || "a member") + ").";
-        }
+    topic() {
+      return checkLong("topic", "Enter the new research topic.") ||
+        (currentType() === TYPES.TOPIC && snapshot && same(boxValue("topic"), snapshot.topic) ? "This is the same as the current research topic." : "");
+    },
+    comment() {
+      return checkLong("comment", "Enter the comment.") ||
+        (currentType() === TYPES.COMMENT && snapshot && same(boxValue("comment"), snapshot.comments) ? "This is the same as the current group comments." : "");
+    },
+    name() {
+      const v = boxValue("name");
+      if (!v) return currentType() === TYPES.MEMBER_ADD ? "Enter the new member’s name." : "";
+      return v.length < 2 || v.length > 200 || !/^[A-Za-zÀ-ɏ]/.test(v) || /[0-9@]/.test(v) ? "Enter a name that starts with a letter, without numbers or @." : "";
+    },
+    regNo() {
+      const v = boxValue("regNo"), t = currentType();
+      if (!v) return t === TYPES.MEMBER_ADD ? "Enter the new member’s registration number." : "";
+      if (!/^[0-9][0-9 -]*$/.test(v) || !/^[0-9]{5,15}$/.test(digitsOf(v))) return "Enter the registration number (5 to 15 digits).";
+      const selected = t && t.needsMember ? byId("sg-member").value : "";
+      const dup = snapshot && snapshot.members.filter(m => m.memberId !== selected && digitsOf(m.regNo) === digitsOf(v))[0];
+      return dup ? "That registration number is already in this group (" + (oneLine(dup.name) || "a member") + ")." : "";
+    },
+    phone() {
+      const v = boxValue("phone");
+      if (!v) return "";
+      const n = digitsOf(v).length;
+      return v.length > 30 || !/^\+?[0-9(][0-9 ().-]*$/.test(v) || n < 7 || n > 15 ? "Enter one phone number (7 to 15 digits)." : "";
+    },
+    email() {
+      const v = boxValue("email");
+      if (!v) return "";
+      return v.length > 254 || !/^[A-Za-z0-9_][A-Za-z0-9._%+'-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(v) ? "Enter one email address, for example name@example.com." : "";
+    },
+    change() {                                    // about the boxes together: at least one filled, and something actually different
+      const t = currentType();
+      if (!t || !snapshot) return "";
+      const d = details(), keys = Object.keys(d);
+      if (t === TYPES.LEADER_CONTACT) {
+        if (!keys.length) return "Fill in the phone number, the email address, or both.";
+        return keys.every(k => k === "phone" ? digitsOf(d[k]) === digitsOf(snapshot.leader[k]) : same(d[k], snapshot.leader[k])) ? "This is the same as the Team Leader’s current contact." : "";
+      }
+      if (t === TYPES.SUPERVISOR) {
+        if (!keys.length) return "Fill in at least one of name, email or phone.";
+        return keys.every(k => k === "phone" ? digitsOf(d[k]) === digitsOf(snapshot.supervisor[k]) : same(d[k], snapshot.supervisor[k])) ? "These are the same as the current supervisor details." : "";
+      }
+      if (t === TYPES.MEMBER_CORRECT) {
+        const m = memberById(byId("sg-member").value);
+        if (!keys.length) return "Fill in the correct name, registration number, or both.";
+        return m && (!d.name || d.name === oneLine(m.name)) && (!d.regNo || digitsOf(d.regNo) === digitsOf(m.regNo)) ? "These are the same as the member’s current details." : "";
       }
       return "";
     },
@@ -204,7 +282,7 @@
       return "";
     }
   };
-  const ORDER = ["group", "type", "member", "change", "reason"];
+  const ORDER = ["group", "type", "member", "topic", "comment", "name", "regNo", "phone", "email", "change", "reason"];
 
   function validateField(key) { const msg = CHECK[key](); showError(key, msg); return msg === ""; }
 
@@ -212,6 +290,20 @@
     let first = null;
     ORDER.forEach(k => { if (!validateField(k) && !first) first = k; });
     return first;                                 // the first invalid field, or null
+  }
+
+  // Where to put the cursor for a field: "change" has no input, so the first box of the chosen type is used.
+  function focusField(key) {
+    const t = currentType();
+    const id = key === "change" ? "sg-" + (BOXES.filter(k => t && t.boxes[k])[0] || "reason") : "sg-" + key;
+    byId(id).focus();
+  }
+
+  function summary(typeKey, d) {
+    if (typeKey === "TOPIC") return d.topic || "";
+    if (typeKey === "COMMENT") return d.comment || "";
+    return (SUMMARY_ORDER[typeKey] || ["name", "regNo"]).filter(k => d[k])
+      .map(k => SUMMARY_LABELS[k] + ": " + (k === "regNo" ? digitsOf(d[k]) : d[k])).join("\n");
   }
 
   /* ------------------------------ payload ------------------------------ */
@@ -226,7 +318,8 @@
       baseVersion: snapshot.version,
       targetMemberId: def.needsMember ? byId("sg-member").value : null,
       field: def.field,
-      proposedChange: normalise(byId("sg-change").value),
+      details: details(),
+      proposedChange: summary(t, details()),
       explanation: normalise(byId("sg-reason").value),
       requestId: requestId
     };
@@ -237,7 +330,7 @@
   function showSaved(payload, result) {
     const dl = byId("sg-summary");
     while (dl.firstChild) dl.removeChild(dl.firstChild);
-    const rows = [["Reference", result.suggestionId], ["Group", payload.groupId], ["Change", TYPES[payload.type].label]];
+    const rows = [["Reference", result.suggestionId], ["Group", UI.groupLabel(payload.groupId)], ["Change", TYPES[payload.type].label]];
     if (payload.targetMemberId) {
       const m = memberById(payload.targetMemberId);
       rows.push(["Member", m ? (oneLine(m.name) || "Name not provided") + (oneLine(m.regNo) ? " (" + oneLine(m.regNo) + ")" : "") : payload.targetMemberId]);
@@ -259,8 +352,6 @@
     byId("sg-done").closest(".modal").scrollTop = 0;
     byId("sg-done-title").focus();
   }
-
-  const FIELD_INPUT = { group: "sg-group", type: "sg-type", member: "sg-member", change: "sg-change", reason: "sg-reason" };
 
   function showAlert(message) {
     const box = byId("sg-alert");
@@ -295,12 +386,12 @@
   function onFailed(err) {
     const code = err && err.code;
     if (code === "VALIDATION" && err.fields) {
-      const keys = Object.keys(err.fields).filter(k => FIELD_INPUT[k]);
+      const keys = Object.keys(err.fields).filter(k => ORDER.indexOf(k) !== -1);
       keys.forEach(k => showError(k, String(err.fields[k])));
       requestId = null;
       showAlert(keys.length ? "Please fix the highlighted field" + (keys.length > 1 ? "s" : "") + " and try again." : (err.message || "Please check the form and try again."));
       const k = ORDER.filter(x => keys.indexOf(x) !== -1)[0];
-      if (k) byId(FIELD_INPUT[k]).focus();
+      if (k) focusField(k);
       return;
     }
     if (code === "NETWORK" || code === "TIMEOUT") {                       // outcome unknown: keep requestId so a second tap cannot save twice
@@ -326,7 +417,7 @@
     if (bad) {
       alertBox.textContent = "Please fix the highlighted field" + (ORDER.filter(k => CHECK[k]() !== "").length > 1 ? "s" : "") + " and try again.";
       alertBox.hidden = false;
-      byId(FIELD_INPUT[bad]).focus();
+      focusField(bad);
       return;
     }
     alertBox.hidden = true;
@@ -346,7 +437,7 @@
   /* ------------------------------ open / close ------------------------------ */
 
   function isDirty() {
-    return !!(byId("sg-change").value.trim() || byId("sg-reason").value.trim());
+    return BOXES.concat("reason").some(k => byId("sg-" + k).value.trim() !== "");
   }
 
   function reset() {
@@ -392,6 +483,8 @@
 
   function onTypeChange() {
     byId("sg-member").value = "";
+    BOXES.forEach(k => { byId("sg-" + k).value = ""; });        // what was typed for one type is never carried into another
+    updateCounters();
     ORDER.slice(1).forEach(k => showError(k, ""));
     refreshLayout();
     if (!byId("e-type").hidden) validateField("type");
@@ -404,9 +497,9 @@
     byId("sg-group").addEventListener("change", onGroupChange);
     byId("sg-type").addEventListener("change", onTypeChange);
     byId("sg-member").addEventListener("change", () => { refreshLayout(); validateField("member"); });
-    ["change", "reason"].forEach(k => {
+    BOXES.concat("reason").forEach(k => {
       const input = byId("sg-" + k);
-      input.addEventListener("input", () => { updateCounters(); if (!byId("e-" + k).hidden) validateField(k); });
+      input.addEventListener("input", () => { updateCounters(); if (!byId("e-" + k).hidden) validateField(k); if (!byId("e-change").hidden) validateField("change"); });
       input.addEventListener("blur", () => { if (input.value.trim() || !byId("e-" + k).hidden) validateField(k); });
     });
     ["group", "type"].forEach(k => byId("sg-" + k).addEventListener("blur", () => { if (!byId("e-" + k).hidden) validateField(k); }));

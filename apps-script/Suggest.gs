@@ -8,6 +8,14 @@
  *   → { ok:true, suggestionId, status:"PENDING", submittedAt, groupId, replayed }
  *   → { ok:false, error:{ code, message, fields? } }
  *
+ * STAGE 4 — STRUCTURED FIELDS. The page now also sends "details", one value per box, so nothing has to be read out of free text:
+ *     TOPIC {topic}   COMMENT {comment}   SUPERVISOR {name,email,phone}   LEADER_CONTACT {phone,email}
+ *     MEMBER_ADD {name,regNo}   MEMBER_CORRECT {name,regNo}   MEMBER_REMOVE {}
+ *   A blank box means "keep what is recorded". When "details" is sent, "proposedChange" from the browser is ignored: the server writes its own
+ *   readable summary of the checked details. A request WITHOUT "details" (a page loaded before Stage 4) is handled exactly as before,
+ *   except for LEADER_CONTACT, which exists only in the structured form.
+ *   New Value of a structured suggestion: JSON {"proposedChange", "explanation", "details"}. Older rows have no "details".
+ *
  * WHAT IT WRITES: one new row in "Suggestions" (Status PENDING, Submitted At = now) and one row in "ActivityLog".
  * WHAT IT NEVER WRITES: "ResearchGroups", "Members", "Config", "Form Responses 1". Those tabs are only READ here
  * (to check the group, its version and the member). A suggestion changes no official record; only an approved
@@ -16,8 +24,8 @@
  * Columns used (no change to the database structure):
  *   Suggestion ID   S-00001, S-00002 … (next number under the lock)
  *   Request ID      the browser's key; unique; a retry with the same key returns the original result and adds no row
- *   Type            MEMBER_ADD | MEMBER_REMOVE | MEMBER_CORRECT | TOPIC | SUPERVISOR | COMMENT
- *   Field           member | topic | supervisor | comments
+ *   Type            MEMBER_ADD | MEMBER_REMOVE | MEMBER_CORRECT | TOPIC | SUPERVISOR | COMMENT | LEADER_CONTACT
+ *   Field           member | topic | supervisor | comments | leader
  *   Old Value       JSON of what the sheet holds now (read by the server, never taken from the browser)
  *   New Value       JSON {"proposedChange": "...", "explanation": "..."}   (the schema has no Explanation column)
  *   Base Version    the group's Version the visitor saw; must equal the current Version
@@ -29,8 +37,18 @@ const SUGGEST_TYPES = {
   MEMBER_CORRECT: { field: "member",     needsMember: true,  changeRequired: true },
   TOPIC:          { field: "topic",      needsMember: false, changeRequired: true },
   SUPERVISOR:     { field: "supervisor", needsMember: false, changeRequired: true },
-  COMMENT:        { field: "comments",   needsMember: false, changeRequired: true }
+  COMMENT:        { field: "comments",   needsMember: false, changeRequired: true },
+  LEADER_CONTACT: { field: "leader",     needsMember: false, changeRequired: true }
 };
+
+// Stage 4: the boxes of each type, in the order they are summarised, and the label of each in the summary.
+const SUGGEST_DETAIL_KEYS = {
+  TOPIC: ["topic"], COMMENT: ["comment"], SUPERVISOR: ["name", "email", "phone"], LEADER_CONTACT: ["phone", "email"],
+  MEMBER_ADD: ["name", "regNo"], MEMBER_CORRECT: ["name", "regNo"], MEMBER_REMOVE: []
+};
+const SUGGEST_DETAIL_LABELS = { name: "Name", email: "Email", phone: "Phone", regNo: "Reg. number" };
+const SUGGEST_EMAIL_PATTERN = /^[A-Za-z0-9_][A-Za-z0-9._%+'-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+const SUGGEST_NAME_START = /^[A-Za-zÀ-ɏ]/;
 const SUGGEST_LIMITS = {
   CHANGE_MIN: 3, CHANGE_MAX: 1000, REASON_MIN: 10, REASON_MAX: 500,
   RATE_WINDOW_MS: 10 * 60 * 1000, RATE_MAX_PER_WINDOW: 20,   // at most 20 suggestions from everyone together per 10 minutes
@@ -81,7 +99,9 @@ function submitSuggestion_(body) {
     checkAgainstRecord_(input, group, member);
 
     // 4. Duplicates and limits.
-    const newValueJson = JSON.stringify({ proposedChange: input.proposedChange, explanation: input.explanation });
+    const stored = { proposedChange: input.proposedChange, explanation: input.explanation };
+    if (input.details) stored.details = input.details;
+    const newValueJson = JSON.stringify(stored);
     const now = new Date();
     let pendingInGroup = 0, recent = 0, maxNumber = 0;
     sugRows.forEach(function (r) {
@@ -117,6 +137,7 @@ function submitSuggestion_(body) {
       }
     } catch (logErr) { console.error("suggest: the suggestion " + id + " was saved but the log row failed: " + logErr); }   // the suggestion itself is saved
     SpreadsheetApp.flush();
+    clearListCache_();                                                // Stage 2: the public list shows pending counts
     return suggestionResult_(row, indexOfHeaders_(sugEntry), false);
   } finally {
     lock.releaseLock();
@@ -170,10 +191,20 @@ function validateSuggestionInput_(body) {
     if (field && field !== def.field) bad("type", "The type of change and the field do not match.");
   }
 
-  const rawChange = str(body.proposedChange), rawReason = str(body.explanation);
-  const proposedChange = rawChange === null ? "" : cleanSuggestionText_(rawChange);
+  // Stage 4: structured boxes. Without "details" the free-text rules below apply, as before Stage 4.
+  const structured = body.details !== undefined && body.details !== null;
+  let details = null;
+  if (def && (structured || type === "LEADER_CONTACT")) {
+    const checked = suggestCheckDetails_(type, structured ? body.details : {});
+    details = checked.details;
+    Object.keys(checked.problems).forEach(function (k) { bad(k, checked.problems[k]); });
+  }
+
+  const rawChange = details ? suggestSummary_(type, details) : str(body.proposedChange), rawReason = str(body.explanation);
+  const proposedChange = rawChange === null ? "" : (details ? rawChange : cleanSuggestionText_(rawChange));
   const explanation = rawReason === null ? "" : cleanSuggestionText_(rawReason);
-  if (rawChange === null) bad("change", "Enter the proposed change.");
+  if (details) { /* already checked box by box */ }
+  else if (rawChange === null) bad("change", "Enter the proposed change.");
   else if (!proposedChange) { if (!def || def.changeRequired) bad("change", "Enter the proposed change."); }
   else if (proposedChange.length < SUGGEST_LIMITS.CHANGE_MIN) bad("change", "The proposed change is too short.");
   else if (proposedChange.length > SUGGEST_LIMITS.CHANGE_MAX) bad("change", "The proposed change is too long (maximum " + SUGGEST_LIMITS.CHANGE_MAX + " characters).");
@@ -186,19 +217,100 @@ function validateSuggestionInput_(body) {
   else if (!SUGGEST_LETTER.test(explanation)) bad("reason", "Please explain in words.");
 
   if (Object.keys(problems).length) throw new ApiError("VALIDATION", "Please check the form and try again.", problems);
-  return { requestId: requestId, type: type, groupId: groupId, baseVersion: baseVersion, targetMemberId: targetMemberId, proposedChange: proposedChange, explanation: explanation };
+  return { requestId: requestId, type: type, groupId: groupId, baseVersion: baseVersion, targetMemberId: targetMemberId, proposedChange: proposedChange, explanation: explanation, details: details };
+}
+
+/* ---------------------------------- Stage 4: structured fields ---------------------------------- */
+
+// Checks the boxes of one type. Returns { details: only the filled boxes, cleaned, problems: { box: message } }.
+// Used when a suggestion is saved AND again by Apply.gs / Review.gs on what is stored, so one set of rules decides.
+function suggestCheckDetails_(type, raw) {
+  const problems = {}, details = {};
+  const bad = function (k, msg) { if (!problems[k]) problems[k] = msg; };
+  const keys = SUGGEST_DETAIL_KEYS.hasOwnProperty(type) ? SUGGEST_DETAIL_KEYS[type] : null;
+  if (!keys || !raw || typeof raw !== "object" || Array.isArray(raw) ||
+      Object.keys(raw).some(function (k) { return keys.indexOf(k) === -1; })) {
+    bad("change", "These details do not match the type of change. Please reload the page and try again.");
+    return { details: details, problems: problems };
+  }
+  keys.forEach(function (k) {
+    const v = raw[k];
+    if (v === undefined || v === null) return;
+    if (typeof v !== "string") { bad(k, "Enter text only."); return; }
+    const long = k === "topic" || k === "comment";
+    const t = long ? cleanSuggestionText_(v) : oneLineSuggestion_(v);
+    if (!t) return;
+    if (long) {
+      if (t.length < SUGGEST_LIMITS.CHANGE_MIN) bad(k, "This is too short.");
+      else if (t.length > SUGGEST_LIMITS.CHANGE_MAX) bad(k, "This is too long (maximum " + SUGGEST_LIMITS.CHANGE_MAX + " characters).");
+      else if (!SUGGEST_ALNUM.test(t)) bad(k, "Please use letters or numbers.");
+      else if (t.charAt(0) === "=") bad(k, "The text cannot start with the = sign.");
+    } else if (k === "name") {
+      if (t.length < 2 || t.length > 200 || !SUGGEST_NAME_START.test(t) || /[0-9@]/.test(t)) bad(k, "Enter a name that starts with a letter, without numbers or @.");
+    } else if (k === "email") {
+      if (t.length > 254 || !SUGGEST_EMAIL_PATTERN.test(t)) bad(k, "Enter one email address, for example name@example.com.");
+    } else if (k === "phone") {
+      const digits = t.replace(/\D/g, "").length;
+      if (t.length > 30 || !/^\+?[0-9(][0-9 ().-]*$/.test(t) || digits < 7 || digits > 15) bad(k, "Enter one phone number (7 to 15 digits).");
+    } else if (k === "regNo") {
+      if (t.length > 30 || !/^[0-9][0-9 -]*$/.test(t) || !/^[0-9]{5,15}$/.test(t.replace(/\D/g, ""))) bad(k, "Enter the registration number (5 to 15 digits).");
+    }
+    details[k] = k === "regNo" && !problems[k] ? t.replace(/\D/g, "") : t;
+  });
+  if (!Object.keys(problems).length) {
+    if (type === "TOPIC" && !details.topic) bad("topic", "Enter the new research topic.");
+    if (type === "COMMENT" && !details.comment) bad("comment", "Enter the comment.");
+    if (type === "SUPERVISOR" && !Object.keys(details).length) bad("change", "Fill in at least one of name, email or phone.");
+    if (type === "LEADER_CONTACT" && !Object.keys(details).length) bad("change", "Fill in the phone number, the email address, or both.");
+    if (type === "MEMBER_CORRECT" && !Object.keys(details).length) bad("change", "Fill in the correct name, registration number, or both.");
+    if (type === "MEMBER_ADD") {
+      if (!details.name) bad("name", "Enter the new member’s name.");
+      if (!details.regNo) bad("regNo", "Enter the new member’s registration number.");
+    }
+  }
+  return { details: details, problems: problems };
+}
+
+// The readable text of structured details: what the approver is shown, and what is stored as "proposedChange".
+function suggestSummary_(type, details) {
+  if (type === "TOPIC") return details.topic || "";
+  if (type === "COMMENT") return details.comment || "";
+  return (SUGGEST_DETAIL_KEYS[type] || []).filter(function (k) { return details[k]; })
+    .map(function (k) { return SUGGEST_DETAIL_LABELS[k] + ": " + details[k]; }).join("\n");
 }
 
 // Rules that need the current record (the browser checks the same, but only the server's check counts).
 function checkAgainstRecord_(input, group, member) {
   const fail = function (field, msg) { throw new ApiError("VALIDATION", "Please check the form and try again.", (function () { const o = {}; o[field] = msg; return o; })()); };
   const same = function (a, b) { return oneLineSuggestion_(a).toLowerCase() === oneLineSuggestion_(b).toLowerCase(); };
+  if (input.details) { checkDetailsAgainstRecord_(input, group, member, fail, same); return; }
   if (input.type === "TOPIC" && same(input.proposedChange, group.topic)) fail("change", "This is the same as the current research topic.");
   if (input.type === "COMMENT" && same(input.proposedChange, group.comments)) fail("change", "This is the same as the current group comments.");
   if (input.type === "MEMBER_ADD") {
     const squashed = input.proposedChange.replace(/\s+/g, "").toLowerCase();
     const dup = group.members.filter(function (m) { const r = oneLineSuggestion_(m.regNo).replace(/\s+/g, "").toLowerCase(); return r && squashed.indexOf(r) !== -1; })[0];
     if (dup) fail("change", "That registration number is already in this group (" + (oneLineSuggestion_(dup.name) || "a member") + ").");
+  }
+}
+
+// Stage 4: the same rules for structured details. Compared the way Apply.gs compares, so an accepted suggestion has something to change.
+function checkDetailsAgainstRecord_(input, group, member, fail, same) {
+  const d = input.details;
+  const digits = function (v) { return String(v == null ? "" : v).replace(/\D/g, ""); };
+  const unchanged = function (record) {
+    return Object.keys(d).every(function (k) { return k === "phone" ? digits(d[k]) === digits(record[k]) : same(d[k], record[k]); });
+  };
+  if (input.type === "TOPIC" && same(d.topic, group.topic)) fail("topic", "This is the same as the current research topic.");
+  if (input.type === "COMMENT" && same(d.comment, group.comments)) fail("comment", "This is the same as the current group comments.");
+  if (input.type === "SUPERVISOR" && unchanged(group.supervisor)) fail("change", "These are the same as the current supervisor details.");
+  if (input.type === "LEADER_CONTACT" && unchanged(group.leader)) fail("change", "This is the same as the Team Leader’s current contact.");
+  if (input.type === "MEMBER_ADD") {
+    const dup = group.members.filter(function (m) { return digits(m.regNo) === d.regNo; })[0];
+    if (dup) fail("regNo", "That registration number is already in this group (" + (oneLineSuggestion_(dup.name) || "a member") + ").");
+  }
+  if (input.type === "MEMBER_CORRECT") {
+    if ((!d.name || d.name === oneLineSuggestion_(member.name)) && (!d.regNo || d.regNo === digits(member.regNo))) fail("change", "These are the same as the member’s current details.");
+    if (d.regNo && group.members.some(function (m) { return m.memberId !== member.memberId && digits(m.regNo) === d.regNo; })) fail("regNo", "Another member of this group already has that registration number.");
   }
 }
 
@@ -237,6 +349,7 @@ function findGroupForSuggestion_(ss, groupId) {
     .map(function (r) { return { memberId: listText_(r[mi["Member ID"]]), name: listText_(r[mi["Name"]]), regNo: listText_(r[mi["Reg No"]]) }; });
   return {
     groupId: groupId, version: Number(row[gi["Version"]]) || 1, topic: listText_(row[gi["Topic"]]), comments: listText_(row[gi["Group Comments"]]),
+    leader: { email: listText_(row[gi["Leader Email"]]), phone: listText_(row[gi["Leader Phone"]]) },
     supervisor: { name: listText_(row[gi["Supervisor Name"]]), email: listText_(row[gi["Supervisor Email"]]), phone: listText_(row[gi["Supervisor Phone"]]) },
     members: members
   };
@@ -247,6 +360,7 @@ function oldValueJson_(input, group, member) {
     case "TOPIC": return JSON.stringify({ topic: group.topic });
     case "COMMENT": return JSON.stringify({ comments: group.comments });
     case "SUPERVISOR": return JSON.stringify(group.supervisor);
+    case "LEADER_CONTACT": return JSON.stringify(group.leader);
     case "MEMBER_REMOVE": case "MEMBER_CORRECT": return JSON.stringify({ memberId: member.memberId, name: member.name, regNo: member.regNo });
     default: return "";                                   // MEMBER_ADD: there is nothing to replace
   }

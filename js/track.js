@@ -14,7 +14,7 @@
   const TYPE_LABELS = {
     MEMBER_ADD: "Add a member", MEMBER_REMOVE: "Remove a member", MEMBER_CORRECT: "Correct member details",
     MEMBER_NAME: "Correct member details", MEMBER_REG: "Correct member details",
-    TOPIC: "Update research topic", SUPERVISOR: "Update supervisor details", COMMENT: "Add or update group comments", OTHER: "Other change"
+    TOPIC: "Update research topic", SUPERVISOR: "Update supervisor details", COMMENT: "Add or update group comments", LEADER_CONTACT: "Update Team Leader contact", OTHER: "Other change"
   };
   const STATUS_WORDS = { PENDING: "pending", APPROVED: "approved", REJECTED: "rejected" };
 
@@ -57,7 +57,7 @@
     return items.filter(s => {
       if (status && s.status !== status) return false;
       if (!q) return true;
-      const text = norm([s.suggestionId, s.groupId, s.groupTopic, TYPE_LABELS[s.type] || ""].join(" "));
+      const text = norm([s.suggestionId, s.groupId, UI.groupLabel(s.groupId), s.groupTopic, TYPE_LABELS[s.type] || ""].join(" "));
       return q.split(" ").every(t => text.indexOf(t) !== -1);
     });
   }
@@ -103,7 +103,7 @@
           el("span", { "class": "status status-" + (STATUS_WORDS[s.status] || "pending") }, s.status)
         ]),
         el("div", { "class": "track-type" }, TYPE_LABELS[s.type] || TYPE_LABELS.OTHER),
-        el("div", { "class": "track-group" }, [el("strong", null, s.groupId), topic ? " · " + topic : ""]),
+        el("div", { "class": "track-group" }, [el("strong", null, UI.groupLabel(s.groupId)), topic ? " · " + topic : ""]),
         el("div", { "class": "track-date" }, "Submitted " + formatDate(s.submittedAt))
       ]));
     });

@@ -4,7 +4,7 @@
  * replace Code.gs with the Step 8B version, then redeploy the web app (Deploy → Manage deployments → Edit → New version).
  *
  *   POST { action:"decide", token, suggestionId, decision:"APPROVE" | "REJECT", note?: string }
- *   → { ok:true, suggestionId, groupId, decision, status:"APPROVED"|"REJECTED", decidedAt, note, recordsChanged:false, message }
+ *   → { ok:true, suggestionId, groupId, decision, status:"APPROVED"|"REJECTED", decidedAt, note, recordsChanged, message }
  *   STEP 8C: "note" is an optional short rejection note (max DECIDE_NOTE_MAX characters after cleaning). It is allowed ONLY with REJECT
  *   (an APPROVE that carries a note is refused, BAD_REQUEST, nothing written) and is stored in "Decision Note". Too long or not text → BAD_REQUEST.
  *   A note is stored as plain text (the column is formatted as text), never trimmed to fit, and never returned by any read action.
@@ -16,13 +16,14 @@
  *       BUSY              could not get the script lock in time; nothing was written, safe to try again
  *       DATABASE_UNAVAILABLE / SERVER_ERROR
  *
- * WHAT IT WRITES (and nothing else):
- *   Suggestions   the ONE row of the suggestion: "Decided At" = now (and "Decision Note" for a rejection with a note), then "Status" = APPROVED or REJECTED
- *   ActivityLog   one row appended: SUGGESTION_APPROVED / SUGGESTION_REJECTED, Before PENDING, After the new status
- * WHAT IT NEVER WRITES: ResearchGroups, Members, Config, Form Responses 1. In Step 8B an approval is a RECORDED DECISION ONLY: the
- * group's topic, supervisor, comments and members are NOT changed and the group's Version is NOT bumped. Applying an approved
- * suggestion to the official records is Step 8E. Until then an APPROVED suggestion means "approved, not yet applied"; the ActivityLog
- * row says so (Result "RECORDS_NOT_CHANGED").
+ * STAGE 5C:
+ *   APPROVE  approves AND applies in this one locked request (applyWrite_ in Apply.gs). The reply has recordsChanged:true plus type,
+ *            appliedAt, previousVersion, version and changed. It writes the official record, the suggestion's "Decided At" and "Status",
+ *            and two ActivityLog rows (SUGGESTION_APPROVED, SUGGESTION_APPLIED). If it cannot be applied (STALE_VERSION, STALE_MEMBER,
+ *            MEMBER_NOT_FOUND, GROUP_NOT_FOUND, BAD_DATA, DUPLICATE_REG_NO, LEADER_REMOVAL, ALREADY_REMOVED, ALREADY_APPLIED,
+ *            UNSUPPORTED_TYPE) or any write fails, nothing is kept and the suggestion stays PENDING.
+ *   REJECT   unchanged: only the one Suggestions row and one SUGGESTION_REJECTED log row.
+ *   Neither ever writes Config (so never marks a group Ready) or Form Responses 1.
  *
  * SECURITY AND SAFETY RULES (do not weaken)
  *   1. approverRequireToken_(body.token) is the FIRST statement, before any sheet is opened. It is checked again once the script lock
@@ -34,10 +35,10 @@
  *   4. The suggestion ID and the decision are taken exactly as sent (no trimming, no case change: "S-00001 " and "approve" are refused).
  *      The decision comes from this request only (APPROVE or REJECT, exactly). The browser cannot send a status, a date, a group or a
  *      member; those are read from the sheet or set here.
- *   5. "Status" is written LAST: it is the commit point. If anything fails before it, the row is still PENDING (a partly written
+ *   5. (Rejection) "Status" is written LAST: it is the commit point. If anything fails before it, the row is still PENDING (a partly written
  *      "Decided At" is cleared again).
  *   6. A suggestion ID that appears twice, or whose Status is not PENDING / APPROVED / REJECTED, is refused rather than guessed at.
- *   7. The activity log failing does not undo a decision that is already saved (same rule as Suggest.gs); it is written to the script log.
+ *   7. (Rejection only; an approval is undone if its log rows fail) The activity log failing does not undo a decision that is already saved (same rule as Suggest.gs); it is written to the script log.
  */
 
 const DECIDE_DECISIONS = { APPROVE: "APPROVED", REJECT: "REJECTED" };
@@ -89,6 +90,8 @@ function approverDecide_(body) {
       throw new ApiError("ALREADY_DECIDED", "Suggestion " + id + " has already been " + current.toLowerCase() + ". Nothing was changed.", { status: current });
     }
 
+    if (newStatus === "APPROVED") return decideApprove_(ss, id, row, si, sheet, at + 2);   // Stage 5C: approve AND apply, still inside this lock
+
     const groupId = listText_(row[si["Group ID"]]);
     const now = new Date();
     const sheetRow = at + 2;                                          // rows[] starts at sheet row 2
@@ -113,15 +116,33 @@ function approverDecide_(body) {
       }
     } catch (logErr) { console.error("decide: the decision on " + id + " was saved but the log row failed: " + logErr); }
     SpreadsheetApp.flush();
+    clearListCache_();                                                // Stage 2: the public list shows pending counts
 
     return {
       ok: true, suggestionId: id, groupId: groupId, decision: decision, status: newStatus, decidedAt: isoUtc_(now), note: note, recordsChanged: false,
-      message: "Suggestion " + id + " was " + newStatus.toLowerCase() + (note ? " with your note" : "") + ". " +
-        (newStatus === "APPROVED" ? "The decision is recorded; the group's record has not been updated yet." : "The group's record was not changed.")
+      message: "Suggestion " + id + " was rejected" + (note ? " with your note" : "") + ". The group's record was not changed."
     };
   } finally {
     lock.releaseLock();
   }
+}
+
+// Stage 5C: Approve = apply. The caller holds the script lock and has proven the row is PENDING. If the change cannot be applied,
+// nothing is written and the suggestion STAYS PENDING, so there is never an "approved but not applied" suggestion.
+function decideApprove_(ss, id, row, si, sheet, sheetRow) {
+  const type = listText_(row[si["Type"]]);
+  let applied;
+  try {
+    if (APPLY_TYPES.indexOf(type) === -1) throw new ApiError("UNSUPPORTED_TYPE", "This type of suggestion cannot be applied automatically, so it cannot be approved. Nothing was changed.", { type: type });
+    applied = applyWrite_(ss, id, row, si, type, { sheet: sheet, sheetRow: sheetRow });
+  } catch (err) {
+    if (err instanceof ApiError && err.code !== "SERVER_ERROR") err.message += " The suggestion is still pending.";
+    throw err;
+  }
+  return Object.assign(applied, {
+    decision: "APPROVE", status: "APPROVED", decidedAt: applied.appliedAt, note: "",
+    message: applied.message.replace(" was applied: ", " was approved and applied: ")
+  });
 }
 
 // Step 8C: the optional rejection note. Returns the cleaned note ("" = none). Only REJECT may carry one; too long is refused, never cut.

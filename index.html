@@ -20,6 +20,11 @@
       <h1>Research Details Tracker</h1>
       <p class="header-tagline">Research groups with their team, topic and proposed supervisor.</p>
       <div class="live"><span class="live-dot" aria-hidden="true"></span><span class="live-label" id="live-label">NOT CONNECTED</span></div>
+      <!-- Stage 5A: approver login lives in the header (same button id as before; js/approver.js owns it). The password is still checked only by the backend. -->
+      <div class="header-approver">
+        <button type="button" class="btn btn-header" id="approver-open" disabled>Approver Login</button>
+        <button type="button" class="btn btn-header btn-header-quiet" id="approver-header-logout" hidden>Log out</button>
+      </div>
     </div>
     <dl class="totals" aria-label="Totals">
       <div class="total"><dt>Groups</dt><dd id="total-groups">–</dd></div>
@@ -32,10 +37,15 @@
     <section class="toolbar" aria-label="Search research groups">
       <label class="visually-hidden" for="search">Search research groups</label>
       <div class="toolbar-row">
-        <input id="search" type="search" placeholder="Search name, reg. number or topic" autocomplete="off" disabled>
+        <input id="search" type="search" placeholder="Search group, name or topic" autocomplete="off" disabled>
         <button type="button" class="btn btn-secondary" id="suggest-open" disabled>Suggest a Change</button>
         <button type="button" class="btn btn-secondary" id="track-open" disabled>Track Suggestions</button>
-        <button type="button" class="btn btn-secondary" id="approver-open" disabled>Approver Login</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter groups">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" disabled>All</button>
+        <button type="button" class="chip" data-filter="ready" aria-pressed="false" disabled>Ready</button>
+        <button type="button" class="chip" data-filter="unready" aria-pressed="false" disabled>Unready</button>
+        <button type="button" class="chip" data-filter="pending" aria-pressed="false" disabled>Has pending suggestions</button>
       </div>
       <p class="summary" id="summary" aria-live="polite"></p>
     </section>
@@ -84,6 +94,7 @@
           <option value="MEMBER_REMOVE">Remove a member</option>
           <option value="MEMBER_CORRECT">Correct member details</option>
           <option value="TOPIC">Update research topic</option>
+          <option value="LEADER_CONTACT">Update Team Leader contact</option>
           <option value="SUPERVISOR">Update supervisor details</option>
           <option value="COMMENT">Add or update group comments</option>
         </select>
@@ -104,13 +115,40 @@
       </div>
 
       <div class="field" id="f-change">
-        <label for="sg-change" id="l-change">Proposed change</label>
         <p class="field-hint" id="h-change">Choose a research group and a type of change first.</p>
-        <textarea id="sg-change" rows="4" maxlength="1000" aria-describedby="h-change e-change c-change" aria-required="true"></textarea>
-        <div class="field-foot">
-          <p class="field-error" id="e-change" hidden></p>
-          <p class="counter" id="c-change">0 / 1000</p>
+        <div class="field" id="f-topic" hidden>
+          <label for="sg-topic" id="l-topic">New research topic</label>
+          <textarea id="sg-topic" rows="4" maxlength="1000" aria-describedby="e-topic c-topic" aria-required="true"></textarea>
+          <p class="counter" id="c-topic">0 / 1000</p>
+          <p class="field-error" id="e-topic" hidden></p>
         </div>
+        <div class="field" id="f-comment" hidden>
+          <label for="sg-comment" id="l-comment">Comment to add or the updated comment</label>
+          <textarea id="sg-comment" rows="4" maxlength="1000" aria-describedby="e-comment c-comment" aria-required="true"></textarea>
+          <p class="counter" id="c-comment">0 / 1000</p>
+          <p class="field-error" id="e-comment" hidden></p>
+        </div>
+        <div class="field" id="f-name" hidden>
+          <label for="sg-name" id="l-name">Name</label>
+          <input id="sg-name" type="text" maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="e-name">
+          <p class="field-error" id="e-name" hidden></p>
+        </div>
+        <div class="field" id="f-regNo" hidden>
+          <label for="sg-regNo" id="l-regNo">Registration number</label>
+          <input id="sg-regNo" type="text" inputmode="numeric" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="e-regNo">
+          <p class="field-error" id="e-regNo" hidden></p>
+        </div>
+        <div class="field" id="f-phone" hidden>
+          <label for="sg-phone" id="l-phone">Phone number</label>
+          <input id="sg-phone" type="tel" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="e-phone">
+          <p class="field-error" id="e-phone" hidden></p>
+        </div>
+        <div class="field" id="f-email" hidden>
+          <label for="sg-email" id="l-email">Email address</label>
+          <input id="sg-email" type="email" maxlength="254" autocomplete="off" spellcheck="false" aria-describedby="e-email">
+          <p class="field-error" id="e-email" hidden></p>
+        </div>
+        <p class="field-error" id="e-change" role="alert" hidden></p>
       </div>
 
       <div class="field" id="f-reason">
