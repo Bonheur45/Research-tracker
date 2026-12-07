@@ -1,0 +1,21 @@
+{
+  "apps-script/Code.gs": "b0ce50b11c1b32621f3d34ff1b1dec5acfdaf54939565c81c483dda68fbb5306",
+  "apps-script/Approver.gs": "61b83b030fbead4c263cb60a7bd4bd86debcab6b3a83adac1ff7096a2dad722c",
+  "apps-script/List.gs": "2db88e502b9cb5714f5c5651e0c7f2bef92d23209b8ae88c5295dc515e92d04d",
+  "apps-script/Suggest.gs": "f081437bac44a673e13ff8780e646189f008ab7d158e436f6c97a34e5a6ddc92",
+  "apps-script/Track.gs": "d45493b46f612ca5221356a87f767364a2301bb45bd682db89a235e8e772e991",
+  "apps-script/Migration.gs": "357d16b7be83c6962eed3285859c25f8d8f8b5585585e33b5fc67b697de30f55",
+  "apps-script/MigrationData.gs": "2aba225bb8d7cb9c1deaf5e3d9fbe3fe3854a63d28e563c214dfa8164c8fde85",
+  "js/config.js": "6737623d30eddf7a4381688deacec6cf4cf7a8e6245f31d76e22bbe0e9384f71",
+  "js/api.js": "59c145ad08d6c8a714c80196ee25a00f262a27889e99b3bd3fd5401c6a8b8734",
+  "js/dashboard.js": "4c47fe09cfd3bf2772f091703a397c5a4ea4686fe382a5bf4a4ab9d49c528955",
+  "js/suggest.js": "fe144f44ef3c0bea9458e2171d58fa91d94190a2b544898eeada8d13b9073401",
+  "js/track.js": "9a06ccf75a456cb965c34f9b92fd82d9be9e90a0ed309e06632ce6df9e27beab",
+  "js/approver.js": "84ad297b26c31179c549fb9672395fcfe7c904aa1f1ff1f3fd0d7afd35a6b7ea",
+  "index.html": "338e7539e5ecff4800bf103d704b11ab6a090596cfd3113c5a21ac2130a0327b",
+  "css/style.css": "4b2250780d98d9bdf880be1c2eb1902477ebb3d58406d1e2df531a49deab3d0b",
+  "tests/lib/fake-sheets.js": "aff497292a2a2d706ff21c241f36aa1721eab9836ae69e7d41a06cba02f7dcae",
+  "tests/step7a-approver-simulation.js": "2232db0b7c1dbf40d33ace1368914a2c9645100514c59c203a893b63aec66fc0",
+  "tests/step7a-approver-check.js": "3f9155e430b83cf4b1251fc587bd26ad817fdebc186f3eb38de5785fca84990c",
+  "tests/step5-list-simulation.js": "ada6466b1841d268a7e7dce646c1c7581f9b6b01d75bf03e8ec7403bcf4b4433"
+}

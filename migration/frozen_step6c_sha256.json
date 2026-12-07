@@ -1,0 +1,23 @@
+{
+  "apps-script/List.gs": "2db88e502b9cb5714f5c5651e0c7f2bef92d23209b8ae88c5295dc515e92d04d",
+  "apps-script/Suggest.gs": "f081437bac44a673e13ff8780e646189f008ab7d158e436f6c97a34e5a6ddc92",
+  "apps-script/Track.gs": "d45493b46f612ca5221356a87f767364a2301bb45bd682db89a235e8e772e991",
+  "apps-script/Migration.gs": "357d16b7be83c6962eed3285859c25f8d8f8b5585585e33b5fc67b697de30f55",
+  "apps-script/MigrationData.gs": "2aba225bb8d7cb9c1deaf5e3d9fbe3fe3854a63d28e563c214dfa8164c8fde85",
+  "js/config.js": "6737623d30eddf7a4381688deacec6cf4cf7a8e6245f31d76e22bbe0e9384f71",
+  "js/dashboard.js": "4c47fe09cfd3bf2772f091703a397c5a4ea4686fe382a5bf4a4ab9d49c528955",
+  "js/suggest.js": "fe144f44ef3c0bea9458e2171d58fa91d94190a2b544898eeada8d13b9073401",
+  "js/track.js": "9a06ccf75a456cb965c34f9b92fd82d9be9e90a0ed309e06632ce6df9e27beab",
+  "tests/step2-database-simulation.js": "af78d01cf3c9357851c57aee232a6c51f1cbfde51fbf973f03c27ff0e175c7b9",
+  "tests/step4-migration-simulation.js": "8165aca9ed7c3a9aad9043c1b75bce552f595c8839cb2bd92c68f81d264e0b8e",
+  "tests/step6b-suggest-simulation.js": "3ecca4908120cebd33fbe0c546e643a2d70b5d16f5cabd81e967ec7a20f2e125",
+  "tests/step6b-form-check.js": "6c2023540f6bfb4d459b3a1dcd507ca2735211d657103e366b7f5c68541c1196",
+  "tests/browser-check.js": "19f0cbb1ecbfac492f924c1c70a26f9f2d282bb17301f69f751f97fafc89c778",
+  "tests/step6c-track-simulation.js": "00bc3a9c039283a6c23e27be3beae60eba7e040a923531cf44b55e03c54c4ab3",
+  "tests/step6c-track-check.js": "c5a71f7ed25baca8ea739f1be547e751ff8be1082a37b052d98c2fbc385135e7",
+  "tests/fixtures/list_response.json": "784743c69986285f80168851101135fc56fd891bdc23c87a07206258b7a149cb",
+  "tests/fixtures/form_responses_rows.json": "16bd8456b04e84b370bc948ca1d782bd8f9d002e38d793700699ac3ef44462fb",
+  "migration/approved_records.json": "ed02911f583a73977b4cedc612839741cdda961aad99ddb1ab3cd947a5e31933",
+  "migration/simulation_results.json": "39fb9fc895ad67ec748ef0c7a868c88b194f1fcac1e67b34e5f0d4410183ff8a",
+  "apps-script/Code.gs (Step 6C version)": "2eea6767cff9caec61afd1e523784d52e2551dc7d7e57859f96e268aa5fbc3eb"
+}

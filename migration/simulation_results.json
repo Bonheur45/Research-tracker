@@ -1,0 +1,3412 @@
+{
+ "check": {
+  "mode": "CHECK (nothing written)",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 12,
+   "groupsAlreadyPresent": 0,
+   "groupsSkipped": 0,
+   "membersImported": 48,
+   "membersAlreadyPresent": 0,
+   "membersSkipped": 0,
+   "differences": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "verification": {
+   "ok": true,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 0,
+   "membersPresent": 0,
+   "groupsMatching": 0,
+   "membersMatching": 0,
+   "problems": [],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 0,
+     "Members": 0,
+     "Suggestions": 0,
+     "ActivityLog": 0,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "firstImport": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 12,
+   "groupsAlreadyPresent": 0,
+   "groupsSkipped": 0,
+   "membersImported": 48,
+   "membersAlreadyPresent": 0,
+   "membersSkipped": 0,
+   "differences": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "verification": {
+   "ok": true,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 12,
+   "membersPresent": 48,
+   "groupsMatching": 12,
+   "membersMatching": 48,
+   "problems": [],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 12,
+     "Members": 48,
+     "Suggestions": 0,
+     "ActivityLog": 0,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "rerun": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 0,
+   "groupsAlreadyPresent": 12,
+   "groupsSkipped": 0,
+   "membersImported": 0,
+   "membersAlreadyPresent": 48,
+   "membersSkipped": 0,
+   "differences": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "verification": {
+   "ok": true,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 12,
+   "membersPresent": 48,
+   "groupsMatching": 12,
+   "membersMatching": 48,
+   "problems": [],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 12,
+     "Members": 48,
+     "Suggestions": 0,
+     "ActivityLog": 14,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "interrupted": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "ALREADY_IMPORTED",
+    "reason": "group already present; 4 missing member(s) added",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 1,
+   "groupsAlreadyPresent": 11,
+   "groupsSkipped": 0,
+   "membersImported": 8,
+   "membersAlreadyPresent": 40,
+   "membersSkipped": 0,
+   "differences": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "verification": {
+   "ok": true,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 12,
+   "membersPresent": 48,
+   "groupsMatching": 12,
+   "membersMatching": 48,
+   "problems": [],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 12,
+     "Members": 48,
+     "Suggestions": 0,
+     "ActivityLog": 14,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "differs": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "PRESENT_DIFFERENT",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": [
+     "group Leader Name: sheet \"Edited by someone\" vs approved \"IRADUKUNDA Emmanuel\""
+    ]
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "ALREADY_IMPORTED",
+    "reason": "",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 4,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 0,
+   "groupsAlreadyPresent": 12,
+   "groupsSkipped": 0,
+   "membersImported": 0,
+   "membersAlreadyPresent": 48,
+   "membersSkipped": 0,
+   "differences": 1
+  },
+  "errors": [],
+  "warnings": [
+   "RG-0001: existing record differs from the approved data and was kept as is: group Leader Name: sheet \"Edited by someone\" vs approved \"IRADUKUNDA Emmanuel\""
+  ],
+  "verification": {
+   "ok": false,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 12,
+   "membersPresent": 48,
+   "groupsMatching": 11,
+   "membersMatching": 48,
+   "problems": [
+    "RG-0001 differs from the approved data: Leader Name: sheet \"Edited by someone\" vs approved \"IRADUKUNDA Emmanuel\""
+   ],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 12,
+     "Members": 48,
+     "Suggestions": 0,
+     "ActivityLog": 14,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "rowClash": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "SKIPPED",
+    "reason": "CONFLICT: Source Row 2 is already used by RG-0099. Not imported.",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 0,
+     "skipped": 4
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 11,
+   "groupsAlreadyPresent": 0,
+   "groupsSkipped": 1,
+   "membersImported": 44,
+   "membersAlreadyPresent": 0,
+   "membersSkipped": 4,
+   "differences": 0
+  },
+  "errors": [
+   "RG-0001: CONFLICT: Source Row 2 is already used by RG-0099. Not imported."
+  ],
+  "warnings": [],
+  "verification": {
+   "ok": false,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 11,
+   "membersPresent": 44,
+   "groupsMatching": 11,
+   "membersMatching": 44,
+   "problems": [
+    "Approved group RG-0001 is not in ResearchGroups (skipped, see errors)."
+   ],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 12,
+     "Members": 44,
+     "Suggestions": 0,
+     "ActivityLog": 0,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "regClash": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "SKIPPED",
+    "reason": "CONFLICT: Registration number 222000643 already exists as M-00500. Not imported.",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 0,
+     "skipped": 4
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 11,
+   "groupsAlreadyPresent": 0,
+   "groupsSkipped": 1,
+   "membersImported": 44,
+   "membersAlreadyPresent": 0,
+   "membersSkipped": 4,
+   "differences": 0
+  },
+  "errors": [
+   "RG-0001: CONFLICT: Registration number 222000643 already exists as M-00500. Not imported."
+  ],
+  "warnings": [],
+  "verification": {
+   "ok": false,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 11,
+   "membersPresent": 44,
+   "groupsMatching": 11,
+   "membersMatching": 44,
+   "problems": [
+    "Approved group RG-0001 is not in ResearchGroups (skipped, see errors)."
+   ],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 12,
+     "Members": 45,
+     "Suggestions": 0,
+     "ActivityLog": 0,
+     "Config": 3
+    }
+   }
+  }
+ },
+ "sourceMismatch": {
+  "mode": "IMPORT",
+  "dataVersion": "step4-v1",
+  "startedAt": "2026-12-07T15:30:39Z",
+  "aborted": null,
+  "approved": {
+   "groups": 12,
+   "members": 48
+  },
+  "heldBack": [
+   {
+    "group_id": "RG-0002",
+    "source_row": 3,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V002 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0003",
+    "source_row": 4,
+    "review_status": "CORRECTION NEEDED (parser defect)",
+    "members": 4,
+    "open_issues": [
+     "V003 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V004 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V005 PARSE_SEPARATOR_IN_NAME (HIGH)",
+     "V006 PARSE_SEPARATOR_IN_NAME (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0004",
+    "source_row": 5,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V008 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V009 LEADER_PHONE_MISSING (MEDIUM)",
+     "V010 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V011 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0005",
+    "source_row": 6,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V087 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0007",
+    "source_row": 8,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V015 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)",
+     "V016 TOPIC_EXTRA_TEXT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0010",
+    "source_row": 11,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V024 LEADER_EMAIL_DOMAIN (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0012",
+    "source_row": 13,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V026 LEADER_NOT_IN_MEMBER_LIST (HIGH)",
+     "V027 LEADER_REG_NOT_IN_MEMBER_LIST (HIGH)",
+     "V029 TOPIC_TWO_PARTS (HIGH)",
+     "V028 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0013",
+    "source_row": 14,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V032 REG_NOT_9_DIGITS (HIGH)",
+     "V033 MEMBER_REG_MISSING (HIGH)",
+     "V031 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0014",
+    "source_row": 15,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V035 SUPERVISOR_CV_MANUAL_PARSE (HIGH)",
+     "V034 SUPERVISOR_MULTIPLE_CONTACTS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0017",
+    "source_row": 18,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V039 LEADER_NAME_MISSING (HIGH)",
+     "V040 LEADER_UNIDENTIFIED (HIGH)",
+     "V041 SUPERVISOR_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0019",
+    "source_row": 20,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V045 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0020",
+    "source_row": 21,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V088 SUPERVISOR_SHARED_NAME_VARIES (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0021",
+    "source_row": 22,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V048 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0023",
+    "source_row": 24,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V055 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0024",
+    "source_row": 25,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V056 LEADER_NAME_SPELLING_DIFFERS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0025",
+    "source_row": 26,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V060 REG_DUPLICATE_ACROSS_GROUPS (HIGH)"
+    ]
+   },
+   {
+    "group_id": "RG-0026",
+    "source_row": 27,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V062 SUPERVISOR_EMAIL_MISSING (MEDIUM)",
+     "V063 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0027",
+    "source_row": 28,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V065 SUPERVISOR_PHONE_FORMAT (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0028",
+    "source_row": 29,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 3,
+    "open_issues": [
+     "V068 MEMBER_COUNT_3 (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0029",
+    "source_row": 30,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V069 LEADER_PHONE_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0030",
+    "source_row": 31,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V072 LEADER_EMAIL_MISSING (MEDIUM)",
+     "V073 SUPERVISOR_PLACEHOLDER_AMBIGUOUS (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0032",
+    "source_row": 33,
+    "review_status": "CONFIRMATION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V078 SUPERVISOR_EMAIL_MISSING (MEDIUM)"
+    ]
+   },
+   {
+    "group_id": "RG-0033",
+    "source_row": 34,
+    "review_status": "CORRECTION / DECISION NEEDED",
+    "members": 4,
+    "open_issues": [
+     "V082 REG_NOT_9_DIGITS (HIGH)"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "groupId": "RG-0001",
+    "sourceRow": 2,
+    "action": "SKIPPED",
+    "reason": "SOURCE MISMATCH: row 2 topic cell in Form Responses 1 no longer equals the approved original text. Not imported.",
+    "members": {
+     "imported": 0,
+     "alreadyPresent": 0,
+     "skipped": 4
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0006",
+    "sourceRow": 7,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0008",
+    "sourceRow": 9,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0009",
+    "sourceRow": 10,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0011",
+    "sourceRow": 12,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0015",
+    "sourceRow": 16,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0016",
+    "sourceRow": 17,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0018",
+    "sourceRow": 19,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0022",
+    "sourceRow": 23,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0031",
+    "sourceRow": 32,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0034",
+    "sourceRow": 35,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   },
+   {
+    "groupId": "RG-0035",
+    "sourceRow": 36,
+    "action": "IMPORT",
+    "reason": "",
+    "members": {
+     "imported": 4,
+     "alreadyPresent": 0,
+     "skipped": 0
+    },
+    "differences": []
+   }
+  ],
+  "counts": {
+   "groupsImported": 11,
+   "groupsAlreadyPresent": 0,
+   "groupsSkipped": 1,
+   "membersImported": 44,
+   "membersAlreadyPresent": 0,
+   "membersSkipped": 4,
+   "differences": 0
+  },
+  "errors": [
+   "RG-0001: SOURCE MISMATCH: row 2 topic cell in Form Responses 1 no longer equals the approved original text. Not imported."
+  ],
+  "warnings": [],
+  "verification": {
+   "ok": false,
+   "expectedGroups": 12,
+   "expectedMembers": 48,
+   "groupsPresent": 11,
+   "membersPresent": 44,
+   "groupsMatching": 11,
+   "membersMatching": 44,
+   "problems": [
+    "Approved group RG-0001 is not in ResearchGroups (skipped, see errors)."
+   ],
+   "duplicateGroupIds": [],
+   "duplicateMemberIds": [],
+   "duplicateRegNumbers": [],
+   "orphanMembers": [],
+   "heldBackPresent": [],
+   "originalResponsesUnchanged": true,
+   "integrity": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": [
+     "Original 'Form Responses 1' tab found with 35 response row(s). It is never modified."
+    ],
+    "counts": {
+     "ResearchGroups": 11,
+     "Members": 44,
+     "Suggestions": 0,
+     "ActivityLog": 0,
+     "Config": 3
+    }
+   }
+  }
+ }
+}
