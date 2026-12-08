@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#173c32">
+<meta name="robots" content="noindex, nofollow">
+<!-- Same Content-Security-Policy as the tracker: scripts and styles only from this site; the page may talk only to Google Apps Script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173c32'/%3E%3Cpath d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Research Details Tracker · Control Center</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cc">
+
+<!-- Cohort Stage 3A, the Control Center (js/control.js): approver login, then the list of cohorts.
+     This page holds NO cohort data. Until the server accepts the approver password, only the login form is on the page and nothing about any cohort is requested.
+     Hiding or showing a section is not security: the server checks the approver's token on every request. -->
+<main class="container">
+
+  <header class="header">
+    <div class="header-title">
+      <h1>Research Details Tracker</h1>
+      <p class="header-org">Control Center</p>
+      <p class="header-tagline" id="cc-tagline">Approvers only. Log in to see the research cohorts.</p>
+      <div class="header-approver">
+        <a class="btn btn-header" id="cc-back" href="./">Back to tracker</a>
+        <button type="button" class="btn btn-header btn-header-quiet" id="cc-logout" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <section id="cc-login" aria-labelledby="cc-login-title">
+      <h2 class="section-title" id="cc-login-title" tabindex="-1">Approver login</h2>
+      <p class="modal-text">Enter the approver password to continue. The password is checked only by the tracker's server.</p>
+      <form id="cc-form" novalidate>
+        <div class="form-alert" id="cc-alert" role="alert" hidden></div>
+        <p class="lock-count" id="cc-countdown" aria-hidden="true" hidden></p>
+        <div class="field" id="f-cc-password">
+          <label for="cc-password">Password</label>
+          <div class="password-row">
+            <input id="cc-password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" aria-describedby="e-cc-password" aria-required="true">
+            <button type="button" class="btn btn-secondary" id="cc-toggle" aria-pressed="false" aria-controls="cc-password">Show</button>
+          </div>
+          <p class="field-error" id="e-cc-password" hidden></p>
+        </div>
+        <button type="submit" class="btn" id="cc-submit">Log in</button>
+      </form>
+    </section>
+
+    <section id="cc-cohorts" aria-labelledby="cc-cohorts-title" hidden>
+      <div class="cc-head">
+        <h2 class="section-title" id="cc-cohorts-title" tabindex="-1">Cohorts</h2>
+        <button type="button" class="btn btn-secondary" id="cc-refresh">Refresh</button>
+      </div>
+      <p class="modal-text" id="cc-session-note"></p>
+      <p class="cc-status" id="cc-status" role="status" aria-live="polite"></p>
+      <ul class="cc-list" id="cc-list" aria-label="Cohorts"></ul>
+      <div class="empty" id="cc-empty" hidden></div>
+
+      <section class="cc-new" id="cc-checkins" aria-labelledby="cc-checkins-title">
+        <h2 class="section-title" id="cc-checkins-title">Check-In management</h2>
+        <p class="modal-text">Create and manage multiple check-ins independently for each cohort.</p>
+        <div class="field"><label for="cc-checkin-cohort">Cohort</label><select id="cc-checkin-cohort"></select></div>
+        <form id="cc-checkin-form" novalidate>
+          <div class="field"><label for="cc-checkin-title">Check-In title</label><input id="cc-checkin-title" maxlength="120" required></div>
+          <div class="field"><label>Questions</label><div id="cc-checkin-questions" class="cc-checkin-questions"></div><button type="button" class="btn btn-secondary" id="cc-checkin-add-question">Add question</button><p class="field-hint">Choose Yes/No, multiple choice or written answer. You can correct question wording while the Check-In is open.</p></div>
+          <button type="submit" class="btn" id="cc-checkin-save">Post Check-In</button>
+          <button type="button" class="btn btn-secondary" id="cc-checkin-cancel" hidden>Cancel edit</button>
+        </form>
+        <p class="cc-status" id="cc-checkin-status" role="status" aria-live="polite"></p>
+        <ul class="cc-list" id="cc-checkin-list" aria-label="Check-Ins"></ul>
+        <section class="cc-results" id="cc-checkin-results" aria-labelledby="cc-results-title" hidden>
+          <div class="cc-head">
+            <h3 class="cc-results-title" id="cc-results-title" tabindex="-1">Results</h3>
+            <div class="cc-side">
+              <button type="button" class="btn btn-secondary" id="cc-results-refresh">Refresh</button>
+              <button type="button" class="btn btn-secondary" id="cc-results-close">Hide results</button>
+            </div>
+          </div>
+          <p class="cc-status" id="cc-results-status" role="status" aria-live="polite"></p>
+          <div id="cc-results-body"></div>
+        </section>
+      </section>
+
+      <form class="cc-new" id="cc-new" novalidate aria-labelledby="cc-new-title">
+        <h2 class="section-title" id="cc-new-title">New cohort</h2>
+        <div class="field" id="f-cc-name">
+          <label for="cc-name">Cohort name</label>
+          <input id="cc-name" type="text" autocomplete="off" maxlength="80" aria-describedby="cc-id-preview e-cc-name" aria-required="true">
+          <p class="field-hint cc-preview" id="cc-id-preview"></p>
+          <p class="field-error" id="e-cc-name" hidden></p>
+        </div>
+        <button type="submit" class="btn" id="cc-create">Create cohort</button>
+        <p class="cc-status" id="cc-new-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <p>Approver tools. A closed cohort can still be viewed.</p>
+  </footer>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/control.js"></script>
+</body>
+</html>

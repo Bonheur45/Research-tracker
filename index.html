@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#173c32">
+<meta name="robots" content="noindex, nofollow">
+<!-- Content Security Policy: scripts and styles only from this site; the page may talk only to Google Apps Script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173c32'/%3E%3Cpath d='M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Research Details Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div class="header-title">
+      <h1>Research Details Tracker</h1>
+      <p class="header-cohort" id="cohort-name" hidden></p>
+      <p class="header-cohort" id="cohort-closed-note" role="status" hidden></p>
+      <p class="header-tagline">Research groups with their team, topic and proposed supervisor.</p>
+      <div class="live"><span class="live-dot" aria-hidden="true"></span><span class="live-label" id="live-label">NOT CONNECTED</span></div>
+      <!-- Stage 5A: approver login lives in the header (same button id as before; js/approver.js owns it). The password is still checked only by the backend. -->
+      <div class="header-approver">
+        <button type="button" class="btn btn-header" id="approver-open" disabled>Approver Login</button>
+        <button type="button" class="btn btn-header btn-header-quiet" id="approver-header-logout" hidden>Log out</button>
+      </div>
+    </div>
+    <dl class="totals" aria-label="Totals">
+      <div class="total"><dt>Groups</dt><dd id="total-groups">–</dd></div>
+      <div class="total"><dt>Members</dt><dd id="total-members">–</dd></div>
+    </dl>
+  </header>
+
+  <div class="content">
+
+    <section class="toolbar" aria-label="Search research groups">
+      <label class="visually-hidden" for="search">Search research groups</label>
+      <div class="toolbar-register">
+        <button type="button" class="btn btn-secondary" id="share-open" disabled>Share Link</button>
+        <button type="button" class="btn" id="register-open" disabled>Register a Group</button>
+      </div>
+      <div class="toolbar-row">
+        <input id="search" type="search" placeholder="Search group, name or topic" autocomplete="off" disabled>
+        <button type="button" class="btn btn-secondary" id="checkin-open" disabled>Check-In</button>
+        <button type="button" class="btn btn-secondary" id="suggest-open" disabled>Suggest a Change</button>
+        <button type="button" class="btn btn-secondary" id="track-open" disabled>Track Suggestions</button>
+        <button type="button" class="btn btn-secondary btn-print" id="print-open" disabled aria-haspopup="dialog"><svg class="icon-print" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V4.8c0-.44.36-.8.8-.8h8.4c.44 0 .8.36.8.8V8"/><rect x="3" y="8" width="18" height="9" rx="2.4"/><path d="M7 14h10v5.2c0 .44-.36.8-.8.8H7.8a.8.8 0 0 1-.8-.8z"/><circle cx="17.2" cy="11.2" r=".6" fill="currentColor"/></svg><span>Print</span></button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter groups">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" disabled>All</button>
+        <button type="button" class="chip" data-filter="ready" aria-pressed="false" disabled>Ready</button>
+        <button type="button" class="chip" data-filter="unready" aria-pressed="false" disabled>Unready</button>
+        <button type="button" class="chip" data-filter="pending" aria-pressed="false" disabled>Has pending suggestions</button>
+      </div>
+      <p class="summary" id="summary" aria-live="polite"></p>
+    </section>
+
+    <section id="group-list" class="group-list" aria-live="polite" aria-label="Research groups"></section>
+
+  </div>
+
+  <footer class="footer">
+    <p id="updated">Read-only view.</p>
+  </footer>
+
+</main>
+
+<!-- Group details: filled by js/dashboard.js -->
+<div class="modal-backdrop" id="group-modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="group-title">
+    <div id="group-detail"></div>
+    <div class="modal-actions"><button type="button" class="btn" data-close-modal>Close</button></div>
+  </div>
+</div>
+
+<!-- Check-In (Step 2: group leaders submit once per group for each open Check-In). Logic: js/checkin.js -->
+<div class="modal-backdrop" id="checkin-modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="checkin-title">
+    <h2 id="checkin-title">Group Check-In</h2>
+    <p class="modal-text">Choose an open Check-In, select your registered group leader name, and answer the questions. Each group can submit once.</p>
+    <div class="form-alert" id="ci-alert" role="alert" hidden></div>
+    <div class="field" id="ci-checkin-field">
+      <label for="ci-checkin">Available Check-Ins</label>
+      <select id="ci-checkin"><option value="">Loading Check-Ins…</option></select>
+    </div>
+    <div class="field" id="ci-leader-field">
+      <label for="ci-search">Find your registered leader</label>
+      <input id="ci-search" type="search" placeholder="Search leader name or group number" autocomplete="off">
+      <select id="ci-leader" size="5" aria-label="Registered group leaders"><option value="">Select your name and group</option></select>
+      <p class="field-hint">Names come directly from the registered groups in this cohort.</p>
+    </div>
+    <form id="ci-form" novalidate>
+      <div id="ci-questions"></div>
+      <p class="field-error" id="ci-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button type="submit" class="btn" id="ci-submit">Submit Check-In</button>
+      </div>
+    </form>
+    <div id="ci-done" class="notice notice-ok" role="status" hidden></div>
+    <div class="modal-actions" id="ci-done-actions" hidden><button type="button" class="btn" data-close-modal>Close</button></div>
+  </div>
+</div>
+
+<!-- Suggest a Change (Step 6A form, Step 6B saves it as a PENDING suggestion). Logic: js/suggest.js -->
+<div class="modal-backdrop" id="suggest-modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="suggest-title">
+
+    <form id="suggest-form" novalidate autocomplete="off" aria-busy="false">
+      <h2 id="suggest-title">Suggest a Change</h2>
+      <p class="modal-text">Tell us what should change in a research group. Suggestions are reviewed before anything is updated.</p>
+
+      <div class="form-alert" id="sg-alert" role="alert" hidden></div>
+
+      <div class="field" id="f-group">
+        <label for="sg-group">Research group</label>
+        <select id="sg-group" aria-describedby="e-group" aria-required="true" required>
+          <option value="">Select your research group</option>
+        </select>
+        <p class="field-error" id="e-group" hidden></p>
+      </div>
+
+      <div class="field" id="f-type">
+        <label for="sg-type">Type of change</label>
+        <select id="sg-type" aria-describedby="e-type" aria-required="true" required>
+          <option value="">Select the type of change</option>
+          <option value="MEMBER_ADD">Add a member</option>
+          <option value="MEMBER_REMOVE">Remove a member</option>
+          <option value="MEMBER_CORRECT">Correct member details</option>
+          <option value="TOPIC">Update research topic</option>
+          <option value="LEADER_CONTACT">Update Team Leader contact</option>
+          <option value="SUPERVISOR">Update supervisor details</option>
+          <option value="COMMENT">Add or update group comments</option>
+        </select>
+        <p class="field-error" id="e-type" hidden></p>
+      </div>
+
+      <div class="field" id="f-member" hidden>
+        <label for="sg-member">Which member?</label>
+        <select id="sg-member" aria-describedby="e-member" aria-required="true">
+          <option value="">Select a member</option>
+        </select>
+        <p class="field-error" id="e-member" hidden></p>
+      </div>
+
+      <div class="current-box" id="sg-current" hidden>
+        <p class="current-label" id="sg-current-label"></p>
+        <p class="current-text" id="sg-current-text"></p>
+      </div>
+
+      <div class="field" id="f-change">
+        <p class="field-hint" id="h-change">Choose a research group and a type of change first.</p>
+        <div class="field" id="f-topic" hidden>
+          <label for="sg-topic" id="l-topic">New research topic</label>
+          <textarea id="sg-topic" rows="4" maxlength="1000" aria-describedby="e-topic c-topic" aria-required="true"></textarea>
+          <p class="counter" id="c-topic">0 / 1000</p>
+          <p class="field-error" id="e-topic" hidden></p>
+        </div>
+        <div class="field" id="f-comment" hidden>
+          <label for="sg-comment" id="l-comment">Comment to add or the updated comment</label>
+          <textarea id="sg-comment" rows="4" maxlength="1000" aria-describedby="e-comment c-comment" aria-required="true"></textarea>
+          <p class="counter" id="c-comment">0 / 1000</p>
+          <p class="field-error" id="e-comment" hidden></p>
+        </div>
+        <div class="field" id="f-name" hidden>
+          <label for="sg-name" id="l-name">Name</label>
+          <input id="sg-name" type="text" maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="e-name">
+          <p class="field-error" id="e-name" hidden></p>
+        </div>
+        <div class="field" id="f-regNo" hidden>
+          <label for="sg-regNo" id="l-regNo">Registration number</label>
+          <input id="sg-regNo" type="text" inputmode="numeric" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="e-regNo">
+          <p class="field-error" id="e-regNo" hidden></p>
+        </div>
+        <div class="field" id="f-phone" hidden>
+          <label for="sg-phone" id="l-phone">Phone number</label>
+          <input id="sg-phone" type="tel" maxlength="30" autocomplete="off" spellcheck="false" aria-describedby="e-phone">
+          <p class="field-error" id="e-phone" hidden></p>
+        </div>
+        <div class="field" id="f-email" hidden>
+          <label for="sg-email" id="l-email">Email address</label>
+          <input id="sg-email" type="email" maxlength="254" autocomplete="off" spellcheck="false" aria-describedby="e-email">
+          <p class="field-error" id="e-email" hidden></p>
+        </div>
+        <p class="field-error" id="e-change" role="alert" hidden></p>
+      </div>
+
+      <div class="field" id="f-reason">
+        <label for="sg-reason">Short explanation</label>
+        <p class="field-hint" id="h-reason">Why should this change be made? One or two sentences are enough.</p>
+        <textarea id="sg-reason" rows="3" maxlength="500" aria-describedby="h-reason e-reason c-reason" aria-required="true"></textarea>
+        <div class="field-foot">
+          <p class="field-error" id="e-reason" hidden></p>
+          <p class="counter" id="c-reason">0 / 500</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="sg-cancel">Cancel</button>
+        <button type="submit" class="btn" id="sg-submit">Submit suggestion</button>
+      </div>
+    </form>
+
+    <div id="sg-done" hidden>
+      <h2 id="sg-done-title" tabindex="-1">Suggestion submitted</h2>
+      <p class="notice notice-ok" id="sg-done-note" role="status"></p>
+      <dl class="fields summary-fields" id="sg-summary"></dl>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="sg-edit">Suggest another change</button>
+        <button type="button" class="btn btn-secondary" id="sg-track">Track suggestions</button>
+        <button type="button" class="btn" id="sg-close">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Register a Group (js/register.js): public, effective at once. The server (apps-script/Register.gs) makes the final checks. -->
+<div class="modal-backdrop" id="register-modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="register-title">
+    <form id="register-form" novalidate autocomplete="off">
+      <h2 id="register-title">Register a Group</h2>
+      <p class="modal-text">All fields are required. The group is added to the public tracker as soon as you register it, and these names, registration numbers and contacts will be visible to anyone with the link. Make sure everyone listed agrees.</p>
+      <div class="form-alert" id="rg-alert" role="alert" hidden></div>
+        <div class="field">
+          <label for="rg-topic">Research topic</label>
+          <textarea id="rg-topic" rows="3" maxlength="1000" aria-required="true"></textarea>
+          <p class="field-error" id="rg-topic-error" hidden></p>
+        </div>
+      <fieldset class="register-set">
+        <legend>Team leader</legend>
+        <div class="field">
+          <label for="rg-leader-name">Full name</label>
+          <input id="rg-leader-name" type="text" maxlength="200" spellcheck="false" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-leader-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="rg-leader-regNo">Registration number</label>
+          <input id="rg-leader-regNo" type="text" inputmode="numeric" maxlength="30" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-leader-regNo-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="rg-leader-email">Email</label>
+          <input id="rg-leader-email" type="email" maxlength="254" spellcheck="false" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-leader-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="rg-leader-phone">Phone</label>
+          <input id="rg-leader-phone" type="tel" maxlength="30" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-leader-phone-error" hidden></p>
+        </div>
+      </fieldset>
+      <fieldset class="register-set">
+        <legend>Other members</legend>
+        <p class="field-hint">Do not repeat the team leader here.</p>
+        <div id="rg-members"></div>
+        <button type="button" class="btn btn-secondary" id="rg-add">Add member</button>
+      </fieldset>
+      <fieldset class="register-set">
+        <legend>Proposed supervisor</legend>
+        <div class="field">
+          <label for="rg-supervisor-name">Full name</label>
+          <input id="rg-supervisor-name" type="text" maxlength="200" spellcheck="false" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-supervisor-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="rg-supervisor-email">Email</label>
+          <input id="rg-supervisor-email" type="email" maxlength="254" spellcheck="false" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-supervisor-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="rg-supervisor-phone">Phone</label>
+          <input id="rg-supervisor-phone" type="tel" maxlength="30" autocomplete="off" aria-required="true">
+          <p class="field-error" id="rg-supervisor-phone-error" hidden></p>
+        </div>
+      </fieldset>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="rg-cancel">Cancel</button>
+        <button type="submit" class="btn" id="rg-submit">Register group</button>
+      </div>
+    </form>
+    <div id="rg-done" hidden>
+      <h2 id="rg-done-title" tabindex="-1">Group registered</h2>
+      <p class="notice notice-ok" id="rg-done-note" role="status"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="rg-view">View group</button>
+        <button type="button" class="btn" id="rg-close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Print (js/export.js): downloads the loaded groups as an Excel file or an A4 PDF. Nothing is sent or stored. -->
+<div class="modal-backdrop" id="print-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="print-title">
+    <div class="print-head">
+      <span class="print-badge" aria-hidden="true"><svg class="icon-print" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V4.8c0-.44.36-.8.8-.8h8.4c.44 0 .8.36.8.8V8"/><rect x="3" y="8" width="18" height="9" rx="2.4"/><path d="M7 14h10v5.2c0 .44-.36.8-.8.8H7.8a.8.8 0 0 1-.8-.8z"/><circle cx="17.2" cy="11.2" r=".6" fill="currentColor"/></svg></span>
+      <div>
+        <h2 id="print-title">Print</h2>
+        <p class="modal-text print-lead">Research Details Class of 2027 &middot; <span id="print-count">–</span></p>
+      </div>
+    </div>
+    <p class="modal-text">Download the research topic, team leader, other members and proposed supervisor of every group. Nothing is changed or sent anywhere.</p>
+    <div class="print-options">
+      <button type="button" class="print-option" id="print-xlsx">
+        <span class="print-option-tag">XLSX</span>
+        <span class="print-option-text"><strong>Excel workbook</strong><span>For official recordkeeping and future updates. One row per group, with filters.</span></span>
+      </button>
+      <button type="button" class="print-option" id="print-pdf">
+        <span class="print-option-tag print-option-tag-navy">PDF</span>
+        <span class="print-option-text"><strong>PDF for printing</strong><span>A4, one group per page, ready to print, file or share.</span></span>
+      </button>
+    </div>
+    <p class="notice notice-ok" id="print-status" role="status" aria-live="polite" hidden></p>
+    <div class="modal-actions"><button type="button" class="btn" data-close-modal>Close</button></div>
+  </div>
+</div>
+
+<!-- Track Suggestions (Step 6C, read only): filled by js/track.js -->
+<div class="modal-backdrop" id="track-modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="track-title">
+    <h2 id="track-title">Track Suggestions</h2>
+    <p class="modal-text">Check the status of suggestions that have been submitted. Only reviewers can approve or reject them, and a research group's record changes only after approval.</p>
+    <div class="track-tools">
+      <label class="visually-hidden" for="track-search">Search suggestions</label>
+      <input id="track-search" type="search" placeholder="Search suggestion ID or group" autocomplete="off">
+      <label class="visually-hidden" for="track-status">Filter by status</label>
+      <select id="track-status">
+        <option value="">All statuses</option>
+        <option value="PENDING">Pending</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+      </select>
+    </div>
+    <p class="summary" id="track-summary" aria-live="polite"></p>
+    <div id="track-list" class="track-list" aria-label="Suggestions"></div>
+    <div class="modal-actions"><button type="button" class="btn" data-close-modal>Close</button></div>
+  </div>
+</div>
+
+<!-- Approver Login (Step 7A, js/approver.js) and the protected Approver Dashboard (Step 7B, js/review.js). The password and the session token are checked ONLY by the Apps Script backend; this markup holds no suggestion data. -->
+<div class="modal-backdrop" id="approver-modal" hidden>
+  <div class="modal" id="ap-dialog" role="dialog" aria-modal="true" aria-labelledby="ap-title">
+
+    <form id="ap-form" novalidate aria-busy="false">
+      <h2 id="ap-title">Approver Login</h2>
+      <p class="modal-text">Enter the approver password to continue. Only approvers can review suggestions.</p>
+
+      <div class="form-alert" id="ap-alert" role="alert" hidden></div>
+      <p class="lock-count" id="ap-countdown" aria-hidden="true" hidden></p>
+
+      <div class="field" id="f-ap-password">
+        <label for="ap-password">Password</label>
+        <div class="password-row">
+          <input id="ap-password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" aria-describedby="e-ap-password" aria-required="true">
+          <button type="button" class="btn btn-secondary" id="ap-toggle" aria-pressed="false" aria-controls="ap-password">Show</button>
+        </div>
+        <p class="field-error" id="e-ap-password" hidden></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="ap-cancel">Cancel</button>
+        <button type="submit" class="btn" id="ap-submit">Log in</button>
+      </div>
+    </form>
+
+    <div id="ap-in" hidden>
+      <div class="dash-top">
+        <h2 id="ap-in-title" tabindex="-1">Approver Dashboard</h2>
+        <button type="button" class="btn btn-secondary" id="ap-logout">Log out</button>
+      </div>
+      <p class="modal-text" id="ap-in-note"></p>
+
+      <div id="ap-list-view">
+        <div class="pending-card">
+          <p class="pending-num" id="ap-pending-count" aria-hidden="true">–</p>
+          <div class="pending-text">
+            <p class="pending-label" id="ap-pending-label">Pending suggestions</p>
+            <p class="summary" id="ap-list-summary" aria-live="polite"></p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="ap-refresh">Refresh</button>
+        </div>
+        <div id="ap-list" class="track-list" aria-label="Pending suggestions"></div>
+        <p id="ap-apply-result" class="notice" tabindex="-1" hidden></p>
+        <div id="ap-waiting" hidden>
+          <h3 id="ap-waiting-title">Approved, not yet applied</h3>
+          <p class="summary" id="ap-waiting-note"></p>
+          <div id="ap-waiting-list" class="track-list" aria-label="Approved suggestions not yet applied"></div>
+        </div>
+      </div>
+
+      <div id="ap-detail-view" hidden>
+        <button type="button" class="link-btn" id="ap-back">← Back to pending list</button>
+        <div id="ap-detail" aria-live="polite"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="ap-close">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cohort.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/checkin.js"></script>
+<script src="js/suggest.js"></script>
+<script src="js/register.js"></script>
+<script src="js/share.js"></script>
+<script src="js/track.js"></script>
+<script src="js/approver.js"></script>
+<script src="js/review.js"></script>
+<script src="js/export.js"></script>
+</body>
+</html>
